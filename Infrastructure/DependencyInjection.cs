@@ -15,6 +15,9 @@ namespace Infrastructure;
 
 public static class DependencyInjection
 {
+    // HMAC SHA-256 needs a key of at least 256 bits
+    private const int MinimumJwtKeyBytes = 32;
+
     public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDbContext<ApplicationDbContext>(options =>
@@ -38,7 +41,7 @@ public static class DependencyInjection
             .AddDefaultTokenProviders();
 
         // JWT Authentication
-        var jwtKey = configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT Key not configured");
+        var jwtKey = GetRequiredJwtKey(configuration);
         var jwtIssuer = configuration["Jwt:Issuer"] ?? throw new InvalidOperationException("JWT Issuer not configured");
         var jwtAudience = configuration["Jwt:Audience"] ?? throw new InvalidOperationException("JWT Audience not configured");
 
@@ -82,5 +85,27 @@ public static class DependencyInjection
         services.AddScoped<ICurrentUserService, CurrentUserService>();
 
         return services;
+    }
+
+    /// <summary>
+    /// Reads the key that signs all login tokens, and stops the API from starting without a usable one
+    /// </summary>
+    private static string GetRequiredJwtKey(IConfiguration configuration)
+    {
+        var jwtKey = configuration["Jwt:Key"];
+
+        if (string.IsNullOrWhiteSpace(jwtKey))
+        {
+            throw new InvalidOperationException(
+                "Jwt:Key is missing. Set it with user secrets on your computer, or as Jwt__Key in Azure.");
+        }
+
+        if (Encoding.UTF8.GetByteCount(jwtKey) < MinimumJwtKeyBytes)
+        {
+            throw new InvalidOperationException(
+                $"Jwt:Key is too short. It must be at least {MinimumJwtKeyBytes} characters.");
+        }
+
+        return jwtKey;
     }
 }
