@@ -16,9 +16,13 @@ jobs:
 
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      GH_REPO: ${{ github.repository }}
 
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # gh compares develop with main, so it needs the full history
+
       # An open release PR picks up new commits from develop by itself
       - name: Check if PR already exists
         id: check-pr
