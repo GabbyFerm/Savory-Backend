@@ -1,4 +1,4 @@
-﻿using Microsoft.OpenApi.Models;
+﻿using Microsoft.OpenApi;
 using System.Reflection;
 
 namespace Api.Configuration;
@@ -32,19 +32,10 @@ public static class ServiceCollectionExtensions
                 Description = "Enter valid token directly without Bearer.\n\nExample: \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\""
             });
 
-            options.AddSecurityRequirement(new OpenApiSecurityRequirement
+            // Tells Swagger that requests use the "Bearer" scheme defined above
+            options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
             {
-                {
-                    new OpenApiSecurityScheme
-                    {
-                        Reference = new OpenApiReference
-                        {
-                            Type = ReferenceType.SecurityScheme,
-                            Id = "Bearer"
-                        }
-                    },
-                    Array.Empty<string>()
-                }
+                [new OpenApiSecuritySchemeReference("Bearer", document)] = []
             });
 
             // Enable XML comments in Swagger

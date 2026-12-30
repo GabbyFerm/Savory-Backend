@@ -20,7 +20,7 @@ A fullstack recipe management application where users can store, organize, and m
 
 ## 🎯 Overview
 
-Savory is a personal recipe manager built with .NET 8 and Clean Architecture principles. Users can create accounts, add their favorite recipes with ingredients, organize them by categories, upload images, and manage their personal cookbook digitally.
+Savory is a personal recipe manager built with .NET 10 and Clean Architecture principles. Users can create accounts, add their favorite recipes with ingredients, organize them by categories, upload images, and manage their personal cookbook digitally.
 
 **Project Purpose:** School assignment for Object-Oriented Programming - Advanced
 
@@ -28,7 +28,7 @@ Savory is a personal recipe manager built with .NET 8 and Clean Architecture pri
 
 **Backend:**
 
-- .NET 8 Web API
+- .NET 10 Web API
 - Entity Framework Core 8
 - SQL Server Express
 - ASP.NET Core Identity (JWT Authentication)
@@ -240,7 +240,7 @@ GET    /api/dashboard/stats        # Get user statistics
 
 ### Prerequisites
 
-- .NET 8 SDK
+- .NET 10 SDK
 - SQL Server Express (or SQL Server)
 - Visual Studio 2022 / VS Code / Rider
 
@@ -262,13 +262,20 @@ cd savory-backend
     "DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=SavoryDb;Trusted_Connection=true;TrustServerCertificate=true;"
   },
   "Jwt": {
-    "Key": "YourSecretKeyHereMinimum32CharactersLong!!!",
     "Issuer": "SavoryAPI",
     "Audience": "SavoryAPI",
     "ExpiresInMinutes": 60
   }
 }
 ```
+
+   Then store your own JWT key with user secrets, so it never ends up in Git. The API won't start without it, and it must be at least 32 characters:
+
+```bash
+dotnet user-secrets set "Jwt:Key" "write-your-own-long-random-key-here" --project Api
+```
+
+   In production, set the key as an environment variable named `Jwt__Key`.
 
 **3. Create database**
 
@@ -390,4 +397,4 @@ This project is for educational purposes as part of coursework at [Your School N
 
 ---
 
-**Built with ❤️ using .NET 8 and Clean Architecture.**
+**Built with ❤️ using .NET 10 and Clean Architecture.**
