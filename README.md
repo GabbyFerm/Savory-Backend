@@ -20,7 +20,7 @@ A fullstack recipe management application where users can store, organize, and m
 
 ## 🎯 Overview
 
-Savory is a personal recipe manager built with .NET 8 and Clean Architecture principles. Users can create accounts, add their favorite recipes with ingredients, organize them by categories, upload images, and manage their personal cookbook digitally.
+Savory is a personal recipe manager built with .NET 10 and Clean Architecture principles. Users can create accounts, add their favorite recipes with ingredients, organize them by categories, upload images, and manage their personal cookbook digitally.
 
 **Project Purpose:** School assignment for Object-Oriented Programming - Advanced
 
@@ -28,7 +28,7 @@ Savory is a personal recipe manager built with .NET 8 and Clean Architecture pri
 
 **Backend:**
 
-- .NET 8 Web API
+- .NET 10 Web API
 - Entity Framework Core 8
 - SQL Server Express
 - ASP.NET Core Identity (JWT Authentication)
@@ -240,7 +240,7 @@ GET    /api/dashboard/stats        # Get user statistics
 
 ### Prerequisites
 
-- .NET 8 SDK
+- .NET 10 SDK
 - SQL Server Express (or SQL Server)
 - Visual Studio 2022 / VS Code / Rider
 
@@ -390,4 +390,4 @@ This project is for educational purposes as part of coursework at [Your School N
 
 ---
 
-**Built with ❤️ using .NET 8 and Clean Architecture.**
+**Built with ❤️ using .NET 10 and Clean Architecture.**

@@ -8,7 +8,7 @@ Quick guide to set up and verify the Clean Architecture Boilerplate.
 
 ### Local Development
 
-- [ ] .NET 8 SDK installed ([Download](https://dotnet.microsoft.com/download/dotnet/8.0))
+- [ ] .NET 10 SDK installed ([Download](https://dotnet.microsoft.com/download/dotnet/10.0))
 - [ ] Repository cloned
 - [ ] `dotnet restore` completed
 - [ ] `dotnet build` succeeds
