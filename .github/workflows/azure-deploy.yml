@@ -11,10 +11,10 @@ jobs:
     
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
     
     - name: Setup .NET
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@v6
       with:
         dotnet-version: '8.0.x'
     
@@ -23,6 +23,10 @@ jobs:
     
     - name: Build
       run: dotnet build --configuration Release --no-restore
+    
+    # A failing test stops the job here, so broken code is never deployed
+    - name: Run tests
+      run: dotnet test --configuration Release --no-build --verbosity minimal
     
     - name: Publish
       run: dotnet publish Api/Api.csproj --configuration Release --output ./publish

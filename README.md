@@ -3,7 +3,6 @@
 A fullstack recipe management application where users can store, organize, and manage their personal recipes with ease.
 
 [![.NET CI](https://github.com/GabbyFerm/Savory-Backend/actions/workflows/dotnet-ci.yml/badge.svg)](https://github.com/GabbyFerm/Savory-Backend/actions/workflows/dotnet-ci.yml)
-[![Code Format](https://github.com/GabbyFerm/Savory-Backend/actions/workflows/code-format.yml/badge.svg)](https://github.com/GabbyFerm/Savory-Backend/actions/workflows/code-format.yml)
 [![Discord](https://img.shields.io/badge/Discord-Notifications-7289DA?logo=discord&logoColor=white)](https://discord.com)
 
 ## 📋 Table of Contents
