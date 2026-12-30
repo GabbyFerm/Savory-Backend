@@ -120,38 +120,38 @@ namespace Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("a8c5c8d1-d30a-4fc0-bbc6-3261e9c6ec6d"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4429),
+                            Id = new Guid("8c694ec3-9735-4ce0-b7b8-241fc0990b0c"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7274),
                             Name = "Breakfast"
                         },
                         new
                         {
-                            Id = new Guid("5347112c-b575-4622-a1b6-9f78e6011c9b"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4432),
+                            Id = new Guid("07e17bcd-b2c6-405a-ba83-a28b9815799a"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7279),
                             Name = "Lunch"
                         },
                         new
                         {
-                            Id = new Guid("97dc1f0f-59c7-4799-8a37-8497571317f2"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4434),
+                            Id = new Guid("f84d56cd-5d4c-4b2a-acc9-b85cf48c881d"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7281),
                             Name = "Dinner"
                         },
                         new
                         {
-                            Id = new Guid("39c8c5d4-2add-436c-85a2-a2f5fab7b1b5"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4436),
+                            Id = new Guid("71a588c0-3cba-477a-9dbf-72e935e4b905"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7282),
                             Name = "Dessert"
                         },
                         new
                         {
-                            Id = new Guid("aa86adc2-3b96-442b-8aee-b9442f0260b6"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4437),
+                            Id = new Guid("20a3da38-9bb6-4856-b15c-250b2cc86811"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7299),
                             Name = "Snack"
                         },
                         new
                         {
-                            Id = new Guid("877eb676-72dc-4e0e-919e-76c39176492f"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4438),
+                            Id = new Guid("451028ec-8a05-4a05-a45f-17689585f758"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7301),
                             Name = "Beverage"
                         });
                 });
@@ -183,106 +183,106 @@ namespace Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("04e395ee-ebce-4b69-a55d-0fc3d009adbe"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4590),
+                            Id = new Guid("11d05171-ed14-4b50-a0c4-7e5d61d88f0f"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7481),
                             Name = "Pasta",
                             Unit = "g"
                         },
                         new
                         {
-                            Id = new Guid("a137ae52-5619-4304-95d8-786999f22f84"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4598),
+                            Id = new Guid("8cd6b4fd-9cbf-4c33-948c-309ed277ee3e"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7482),
                             Name = "Rice",
                             Unit = "g"
                         },
                         new
                         {
-                            Id = new Guid("c562328f-a8da-4b28-af7b-249bded9783e"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4599),
+                            Id = new Guid("e7ca2aa1-faf1-4ec7-9a0c-0ec523ce2620"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7486),
                             Name = "Butter",
                             Unit = "g"
                         },
                         new
                         {
-                            Id = new Guid("3c2cd2b5-b743-4eef-bd94-8c37d9ea65ed"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4600),
+                            Id = new Guid("3c2ff29f-8e44-42a3-b50f-f410c7e179fc"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7488),
                             Name = "Olive Oil",
                             Unit = "ml"
                         },
                         new
                         {
-                            Id = new Guid("d9a5e786-4802-4b7d-8b9d-08e9380d3def"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4601),
+                            Id = new Guid("927d9a6e-3f51-4353-8a7d-5d7884f36185"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7489),
                             Name = "Parmesan",
                             Unit = "g"
                         },
                         new
                         {
-                            Id = new Guid("62fd9996-37e9-4cc6-8adf-61963dd82ef1"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4603),
+                            Id = new Guid("11005718-e8d6-4373-bd25-c9aad043bb5a"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7490),
                             Name = "Garlic",
                             Unit = "cloves"
                         },
                         new
                         {
-                            Id = new Guid("f34235a0-85a2-4e73-a7a4-cb79e4285694"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4604),
+                            Id = new Guid("bda56feb-6825-46f5-a678-b29dd14498c5"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7492),
                             Name = "Onion",
                             Unit = "pcs"
                         },
                         new
                         {
-                            Id = new Guid("bee4b68d-22e6-4b40-bd38-d7606961c202"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4605),
+                            Id = new Guid("8be265c9-f329-4e62-873f-cd71bae01b70"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7493),
                             Name = "Tomato",
                             Unit = "pcs"
                         },
                         new
                         {
-                            Id = new Guid("3210bedb-a78e-4763-af7b-8f7da3be1165"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4606),
+                            Id = new Guid("dfb950b7-30ff-4afd-9ec6-59be0a7211da"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7494),
                             Name = "Chicken Breast",
                             Unit = "g"
                         },
                         new
                         {
-                            Id = new Guid("aa38523a-b5b3-41ff-b434-4ff6ecf648ea"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4610),
+                            Id = new Guid("65599b80-9e5d-4e35-a06b-afe9b7f2ab4d"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7495),
                             Name = "Eggs",
                             Unit = "pcs"
                         },
                         new
                         {
-                            Id = new Guid("eff3e8ca-bb4c-4526-8834-eb1c66190a6e"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4611),
+                            Id = new Guid("a4383a22-8f91-42bb-bb06-f511f81b9cdb"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7498),
                             Name = "Flour",
                             Unit = "g"
                         },
                         new
                         {
-                            Id = new Guid("f6163d7a-ab45-4209-bc8e-84a6c8846f2d"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4612),
+                            Id = new Guid("128e7dc4-6bc3-4ec2-9d9d-bad88b7e50a5"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7499),
                             Name = "Sugar",
                             Unit = "g"
                         },
                         new
                         {
-                            Id = new Guid("2b6c80dd-6889-4260-9db8-09a73be7e785"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4613),
+                            Id = new Guid("ec4cdf63-517a-4772-ad0d-a4f34d554ff7"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7501),
                             Name = "Salt",
                             Unit = "to taste"
                         },
                         new
                         {
-                            Id = new Guid("bf65a7ea-fa55-43c7-a712-f13217fa530a"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4615),
+                            Id = new Guid("6f2dd2b8-f0e7-40ae-a63d-1152b4b940b4"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7502),
                             Name = "Black Pepper",
                             Unit = "to taste"
                         },
                         new
                         {
-                            Id = new Guid("315a6151-3df9-40bc-8bf2-6152c1b200a9"),
-                            CreatedAt = new DateTime(2025, 12, 4, 9, 45, 37, 583, DateTimeKind.Utc).AddTicks(4616),
+                            Id = new Guid("cc1c3adb-b65f-4afe-b2c8-14d6f5eb34fb"),
+                            CreatedAt = new DateTime(2025, 12, 5, 14, 37, 32, 635, DateTimeKind.Utc).AddTicks(7503),
                             Name = "Milk",
                             Unit = "ml"
                         });
