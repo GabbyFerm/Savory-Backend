@@ -49,7 +49,7 @@ This project follows **Clean Architecture** with **CQRS** pattern:
 
 ```
 ┌─────────────────────────────────────────────┐
-│          Api (Controllers, Middleware)      │
+│          Api (Controllers, Error handling)  │
 ├─────────────────────────────────────────────┤
 │   Application (Commands, Queries, DTOs)     │
 ├─────────────────────────────────────────────┤
@@ -86,7 +86,7 @@ This project follows **Clean Architecture** with **CQRS** pattern:
 - ✅ Server-side filtering (by category, search term, ingredient name)
 - ✅ Server-side sorting (by title, date, cook time - asc/desc)
 - ✅ Dashboard statistics (total recipes, by category, averages, recent recipes)
-- ✅ Custom exceptions with OperationResult pattern
+- ✅ OperationResult pattern, and errors in the standard ProblemDetails format
 - ✅ Comprehensive logging (console + file with Serilog)
 
 ## 🗄️ Database Schema

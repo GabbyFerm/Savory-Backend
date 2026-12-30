@@ -29,7 +29,7 @@ public class CreateIngredientCommandHandler : IRequestHandler<CreateIngredientCo
         var existingIngredient = await _ingredientRepository.GetByNameAsync(request.Name);
         if (existingIngredient != null)
         {
-            return OperationResult<IngredientDto>.Failure($"Ingredient '{request.Name}' already exists");
+            return OperationResult<IngredientDto>.Failure($"Ingredient '{request.Name}' already exists", ErrorType.Conflict);
         }
 
         // Create new ingredient

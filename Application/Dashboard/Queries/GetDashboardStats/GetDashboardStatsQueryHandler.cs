@@ -30,7 +30,7 @@ public class GetDashboardStatsQueryHandler : IRequestHandler<GetDashboardStatsQu
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<DashboardStatsDto>.Failure("user not authenticated");
+            return OperationResult<DashboardStatsDto>.Failure("User not authenticated", ErrorType.Unauthorized);
         }
 
         // Get statistics using repository methods

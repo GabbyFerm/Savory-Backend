@@ -26,7 +26,7 @@ public class GetCategoriesQueryHandler : IRequestHandler<GetCategoriesQuery, Ope
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<List<CategoryWithCountDto>>.Failure("User not authenticated");
+            return OperationResult<List<CategoryWithCountDto>>.Failure("User not authenticated", ErrorType.Unauthorized);
         }
 
         // Get all categories

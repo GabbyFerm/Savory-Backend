@@ -1,4 +1,5 @@
-﻿using Application.Interfaces;
+﻿using Application.Common.Models;
+using Application.Interfaces;
 using Application.Recipes.Commands.UpdateRecipe;
 using AutoMapper;
 using Domain.Entities;
@@ -112,7 +113,7 @@ public class UpdateRecipeCommandHandlerTests
         // Assert
         result.Should().NotBeNull();
         result.IsSuccess.Should().BeFalse();
-        result.ErrorMessage.Should().Contain("only edit your own");
+        result.ErrorType.Should().Be(ErrorType.NotFound);
 
         _mockRecipeRepository.Verify(x => x.UpdateAsync(It.IsAny<Recipe>()), Times.Never);
     }

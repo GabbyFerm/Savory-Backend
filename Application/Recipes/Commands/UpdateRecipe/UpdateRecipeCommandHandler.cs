@@ -29,20 +29,14 @@ public class UpdateRecipeCommandHandler : IRequestHandler<UpdateRecipeCommand, O
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<RecipeDto>.Failure("User not authenticated");
+            return OperationResult<RecipeDto>.Failure("User not authenticated", ErrorType.Unauthorized);
         }
 
         // Load existing recipe WITH ingredients
         var recipe = await _recipeRepository.GetRecipeWithDetailsAsync(request.Id);
-        if (recipe == null)
+        if (recipe == null || recipe.UserId != userId.Value)
         {
-            return OperationResult<RecipeDto>.Failure("Recipe not found");
-        }
-
-        // Authorization check
-        if (recipe.UserId != userId.Value)
-        {
-            return OperationResult<RecipeDto>.Failure("You can only edit your own recipes");
+            return OperationResult<RecipeDto>.Failure("Recipe not found", ErrorType.NotFound);
         }
 
         // Update recipe properties

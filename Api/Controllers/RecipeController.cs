@@ -1,4 +1,5 @@
-﻿using Application.Recipes.Commands.CreateRecipe;
+﻿using Application.Common.Models;
+using Application.Recipes.Commands.CreateRecipe;
 using Application.Recipes.Commands.DeleteRecipe;
 using Application.Recipes.Commands.RemoveRecipeImage;
 using Application.Recipes.Commands.UpdateRecipe;
@@ -18,8 +19,7 @@ namespace Api.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
-[Produces("application/json")]
-public class RecipeController : ControllerBase
+public class RecipeController : ApiControllerBase
 {
     private readonly IMediator _mediator;
 
@@ -64,7 +64,7 @@ public class RecipeController : ControllerBase
 
         if (!result.IsSuccess)
         {
-            return BadRequest(new { Message = result.ErrorMessage });
+            return ToProblem(result.ErrorType, result.ErrorMessage);
         }
 
         return Ok(result.Data);
@@ -83,7 +83,7 @@ public class RecipeController : ControllerBase
 
         if (!result.IsSuccess)
         {
-            return NotFound(new { Message = result.ErrorMessage });
+            return ToProblem(result.ErrorType, result.ErrorMessage);
         }
 
         return Ok(result.Data);
@@ -101,7 +101,7 @@ public class RecipeController : ControllerBase
 
         if (!result.IsSuccess)
         {
-            return BadRequest(new { Message = result.ErrorMessage });
+            return ToProblem(result.ErrorType, result.ErrorMessage);
         }
 
         return CreatedAtAction(
@@ -122,7 +122,7 @@ public class RecipeController : ControllerBase
     {
         if (file == null || file.Length == 0)
         {
-            return BadRequest(new { Message = "No file uploaded" });
+            return ToProblem(ErrorType.BadRequest, "No file uploaded");
         }
 
         var command = new UploadRecipeImageCommand
@@ -137,7 +137,7 @@ public class RecipeController : ControllerBase
 
         if (!result.IsSuccess)
         {
-            return BadRequest(new { Message = result.ErrorMessage });
+            return ToProblem(result.ErrorType, result.ErrorMessage);
         }
 
         return Ok(new { ImageUrl = result.Data });
@@ -155,7 +155,7 @@ public class RecipeController : ControllerBase
 
         if (!result.IsSuccess)
         {
-            return NotFound(new { Message = result.ErrorMessage });
+            return ToProblem(result.ErrorType, result.ErrorMessage);
         }
 
         return NoContent();
@@ -172,14 +172,14 @@ public class RecipeController : ControllerBase
     {
         if (id != command.Id)
         {
-            return BadRequest(new { Message = "Route ID does not match body ID" });
+            return ToProblem(ErrorType.BadRequest, "Route ID does not match body ID");
         }
 
         var result = await _mediator.Send(command);
 
         if (!result.IsSuccess)
         {
-            return BadRequest(new { Message = result.ErrorMessage });
+            return ToProblem(result.ErrorType, result.ErrorMessage);
         }
 
         return Ok(result.Data);
@@ -197,7 +197,7 @@ public class RecipeController : ControllerBase
 
         if (!result.IsSuccess)
         {
-            return NotFound(new { Message = result.ErrorMessage });
+            return ToProblem(result.ErrorType, result.ErrorMessage);
         }
 
         return NoContent();

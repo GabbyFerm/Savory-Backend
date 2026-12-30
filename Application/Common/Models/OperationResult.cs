@@ -9,6 +9,7 @@ public class OperationResult<T>
     public bool IsSuccess { get; set; }
     public T? Data { get; set; }
     public string? ErrorMessage { get; set; }
+    public ErrorType ErrorType { get; set; }
     public List<string> Errors { get; set; } = new();
 
     public static OperationResult<T> Success(T data)
@@ -20,12 +21,15 @@ public class OperationResult<T>
         };
     }
 
-    public static OperationResult<T> Failure(string errorMessage)
+    public static OperationResult<T> Failure(
+        string errorMessage,
+        ErrorType errorType = ErrorType.BadRequest)
     {
         return new OperationResult<T>
         {
             IsSuccess = false,
             ErrorMessage = errorMessage,
+            ErrorType = errorType,
             Errors = new List<string> { errorMessage }
         };
     }
@@ -48,6 +52,7 @@ public class OperationResult
 {
     public bool IsSuccess { get; set; }
     public string? ErrorMessage { get; set; }
+    public ErrorType ErrorType { get; set; }
     public List<string> Errors { get; set; } = new();
 
     public static OperationResult Success()
@@ -55,12 +60,15 @@ public class OperationResult
         return new OperationResult { IsSuccess = true };
     }
 
-    public static OperationResult Failure(string errorMessage)
+    public static OperationResult Failure(
+        string errorMessage,
+        ErrorType errorType = ErrorType.BadRequest)
     {
         return new OperationResult
         {
             IsSuccess = false,
             ErrorMessage = errorMessage,
+            ErrorType = errorType,
             Errors = new List<string> { errorMessage }
         };
     }

@@ -27,14 +27,14 @@ public class GetProfileQueryHandler : IRequestHandler<GetProfileQuery, Operation
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<UserProfileDto>.Failure("User not authenticated");
+            return OperationResult<UserProfileDto>.Failure("User not authenticated", ErrorType.Unauthorized);
         }
 
         // Get user from database
         var user = await _userManager.FindByIdAsync(userId.Value.ToString());
         if (user == null)
         {
-            return OperationResult<UserProfileDto>.Failure("User not found");
+            return OperationResult<UserProfileDto>.Failure("User not found", ErrorType.Unauthorized);
         }
 
         // Map to DTO
