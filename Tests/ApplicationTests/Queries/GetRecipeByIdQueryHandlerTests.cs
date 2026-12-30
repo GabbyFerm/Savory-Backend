@@ -1,4 +1,5 @@
-﻿using Application.Interfaces;
+﻿using Application.Common.Models;
+using Application.Interfaces;
 using Application.Recipes.Queries.GetRecipeById;
 using AutoMapper;
 using Domain.Entities;
@@ -88,6 +89,6 @@ public class GetRecipeByIdQueryHandlerTests
         // Assert
         result.Should().NotBeNull();
         result.IsSuccess.Should().BeFalse();
-        result.ErrorMessage.Should().Contain("only view your own");
+        result.ErrorType.Should().Be(ErrorType.NotFound);
     }
 }

@@ -26,20 +26,14 @@ public class DeleteRecipeCommandHandler : IRequestHandler<DeleteRecipeCommand, O
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult.Failure("User not authenticated");
+            return OperationResult.Failure("User not authenticated", ErrorType.Unauthorized);
         }
 
         // Load existing recipe
         var recipe = await _recipeRepository.GetByIdAsync(request.Id);
-        if (recipe == null)
+        if (recipe == null || recipe.UserId != userId.Value)
         {
-            return OperationResult.Failure("Recipe not found");
-        }
-
-        // Authorization check
-        if (recipe.UserId != userId.Value)
-        {
-            return OperationResult.Failure("You can only delete your own recipes");
+            return OperationResult.Failure("Recipe not found", ErrorType.NotFound);
         }
 
         await _recipeRepository.DeleteAsync(request.Id);

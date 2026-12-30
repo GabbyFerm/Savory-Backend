@@ -26,7 +26,7 @@ public class UploadRecipeImageCommandHandler : IRequestHandler<UploadRecipeImage
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<string>.Failure("User not authenticated");
+            return OperationResult<string>.Failure("User not authenticated", ErrorType.Unauthorized);
         }
 
         // Validate image
@@ -38,15 +38,9 @@ public class UploadRecipeImageCommandHandler : IRequestHandler<UploadRecipeImage
 
         // Load recipe
         var recipe = await _recipeRepository.GetByIdAsync(request.RecipeId);
-        if (recipe == null)
+        if (recipe == null || recipe.UserId != userId.Value)
         {
-            return OperationResult<string>.Failure("Recipe not found");
-        }
-
-        // Authorization check
-        if (recipe.UserId != userId.Value)
-        {
-            return OperationResult<string>.Failure("You can only upload images to your own recipes");
+            return OperationResult<string>.Failure("Recipe not found", ErrorType.NotFound);
         }
 
         // Delete old image if exists

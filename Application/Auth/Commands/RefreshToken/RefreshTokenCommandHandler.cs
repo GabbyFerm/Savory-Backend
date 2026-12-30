@@ -33,30 +33,30 @@ public class RefreshTokenCommandHandler
         var principal = _jwtService.GetPrincipalFromExpiredToken(request.AccessToken);
         if (principal == null)
         {
-            return OperationResult<AuthResponseDto>.Failure("Invalid access token");
+            return OperationResult<AuthResponseDto>.Failure("Invalid access token", ErrorType.Unauthorized);
         }
 
         var userId = principal.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
         if (string.IsNullOrEmpty(userId))
         {
-            return OperationResult<AuthResponseDto>.Failure("Invalid token claims");
+            return OperationResult<AuthResponseDto>.Failure("Invalid token claims", ErrorType.Unauthorized);
         }
 
         var user = await _userManager.FindByIdAsync(userId);
         if (user == null)
         {
-            return OperationResult<AuthResponseDto>.Failure("User not found");
+            return OperationResult<AuthResponseDto>.Failure("User not found", ErrorType.Unauthorized);
         }
 
         // Validate refresh token
         if (user.RefreshToken != request.RefreshToken)
         {
-            return OperationResult<AuthResponseDto>.Failure("Invalid refresh token");
+            return OperationResult<AuthResponseDto>.Failure("Invalid refresh token", ErrorType.Unauthorized);
         }
 
         if (user.RefreshTokenExpiryTime <= DateTime.UtcNow)
         {
-            return OperationResult<AuthResponseDto>.Failure("Refresh token has expired");
+            return OperationResult<AuthResponseDto>.Failure("Refresh token has expired", ErrorType.Unauthorized);
         }
 
         // Generate new tokens

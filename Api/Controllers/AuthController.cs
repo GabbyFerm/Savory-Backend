@@ -11,7 +11,7 @@ namespace Api.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [AllowAnonymous]
-public class AuthController : ControllerBase
+public class AuthController : ApiControllerBase
 {
     private readonly IMediator _mediator;
 
@@ -24,18 +24,13 @@ public class AuthController : ControllerBase
     /// Register a new user
     /// </summary>
     [HttpPost("register")]
-    public async Task<IActionResult> Register([FromBody] RegisterCommand? command)
+    public async Task<IActionResult> Register([FromBody] RegisterCommand command)
     {
-        if (command == null)
-        {
-            return BadRequest(new { Message = "Command is null - deserialization failed" });
-        }
-
         var result = await _mediator.Send(command);
 
         if (!result.IsSuccess)
         {
-            return BadRequest(new { Message = result.ErrorMessage });
+            return ToProblem(result.ErrorType, result.ErrorMessage);
         }
 
         return Ok(result.Data);
@@ -45,18 +40,13 @@ public class AuthController : ControllerBase
     /// Login with email and password
     /// </summary>
     [HttpPost("login")]
-    public async Task<IActionResult> Login([FromBody] LoginCommand? command)
+    public async Task<IActionResult> Login([FromBody] LoginCommand command)
     {
-        if (command == null)
-        {
-            return BadRequest(new { Message = "Command is null - deserialization failed" });
-        }
-
         var result = await _mediator.Send(command);
 
         if (!result.IsSuccess)
         {
-            return BadRequest(new { Message = result.ErrorMessage });
+            return ToProblem(result.ErrorType, result.ErrorMessage);
         }
 
         return Ok(result.Data);
@@ -79,7 +69,7 @@ public class AuthController : ControllerBase
 
         if (!result.IsSuccess)
         {
-            return Unauthorized(new { Message = result.ErrorMessage });
+            return ToProblem(result.ErrorType, result.ErrorMessage);
         }
 
         return Ok(result.Data);

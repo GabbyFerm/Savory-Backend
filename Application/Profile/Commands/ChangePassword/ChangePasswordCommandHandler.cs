@@ -28,14 +28,14 @@ public class ChangePasswordCommandHandler : IRequestHandler<ChangePasswordComman
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult.Failure("User not authenticated");
+            return OperationResult.Failure("User not authenticated", ErrorType.Unauthorized);
         }
 
         // Get user from database
         var user = await _userManager.FindByIdAsync(userId.Value.ToString());
         if (user == null)
         {
-            return OperationResult.Failure("User no found");
+            return OperationResult.Failure("User not found", ErrorType.Unauthorized);
         }
 
         // Change password

@@ -27,7 +27,7 @@ public class GetRecipesQueryHandler : IRequestHandler<GetRecipesQuery, Operation
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<PagedResult<RecipeDto>>.Failure("User not authenticated");
+            return OperationResult<PagedResult<RecipeDto>>.Failure("User not authenticated", ErrorType.Unauthorized);
         }
 
         // Apply defaults if not provided

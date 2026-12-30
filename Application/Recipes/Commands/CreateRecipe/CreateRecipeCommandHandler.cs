@@ -29,7 +29,7 @@ public class CreateRecipeCommandHandler : IRequestHandler<CreateRecipeCommand, O
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<RecipeDto>.Failure("User not authenticated");
+            return OperationResult<RecipeDto>.Failure("User not authenticated", ErrorType.Unauthorized);
         }
 
         // Create recipe entity

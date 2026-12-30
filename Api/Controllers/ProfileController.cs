@@ -14,8 +14,7 @@ namespace Api.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
-[Produces("application/json")]
-public class ProfileController : ControllerBase
+public class ProfileController : ApiControllerBase
 {
     private readonly IMediator _mediator;
 
@@ -36,7 +35,7 @@ public class ProfileController : ControllerBase
 
         if (!result.IsSuccess)
         {
-            return BadRequest(new { Message = result.ErrorMessage });
+            return ToProblem(result.ErrorType, result.ErrorMessage);
         }
 
         return Ok(result.Data);
@@ -50,16 +49,11 @@ public class ProfileController : ControllerBase
     [HttpPut]
     public async Task<IActionResult> UpdateProfile([FromBody] UpdateProfileCommand command)
     {
-        if (command == null)
-        {
-            return BadRequest(new { Message = "Invalid request body" });
-        }
-
         var result = await _mediator.Send(command);
 
         if (!result.IsSuccess)
         {
-            return BadRequest(new { Message = result.ErrorMessage });
+            return ToProblem(result.ErrorType, result.ErrorMessage);
         }
 
         return Ok(result.Data);
@@ -73,16 +67,11 @@ public class ProfileController : ControllerBase
     [HttpPut("password")]
     public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordCommand command)
     {
-        if (command == null)
-        {
-            return BadRequest(new { Message = "Invalid request body" });
-        }
-
         var result = await _mediator.Send(command);
 
         if (!result.IsSuccess)
         {
-            return BadRequest(new { Message = result.ErrorMessage });
+            return ToProblem(result.ErrorType, result.ErrorMessage);
         }
 
         return Ok(new { Message = "Password changed successfully" });

@@ -29,14 +29,14 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, OperationResult
         var user = await _userManager.FindByEmailAsync(request.Email);
         if (user == null)
         {
-            return OperationResult<AuthResponseDto>.Failure("Invalid email or password");
+            return OperationResult<AuthResponseDto>.Failure("Invalid email or password", ErrorType.Unauthorized);
         }
 
         // Verify password
         var result = await _signInManager.CheckPasswordSignInAsync(user, request.Password, false);
         if (!result.Succeeded)
         {
-            return OperationResult<AuthResponseDto>.Failure("Invalid email or password");
+            return OperationResult<AuthResponseDto>.Failure("Invalid email or password", ErrorType.Unauthorized);
         }
 
         // Generate token

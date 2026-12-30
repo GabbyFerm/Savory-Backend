@@ -11,8 +11,7 @@ namespace Api.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
-[Produces("application/json")]
-public class CategoryController : ControllerBase
+public class CategoryController : ApiControllerBase
 {
     private readonly IMediator _mediator;
 
@@ -33,7 +32,7 @@ public class CategoryController : ControllerBase
 
         if (!result.IsSuccess)
         {
-            return BadRequest(new { Message = result.ErrorMessage });
+            return ToProblem(result.ErrorType, result.ErrorMessage);
         }
 
         return Ok(result.Data);
