@@ -54,9 +54,8 @@ public class ImageService : IImageService
             return Task.CompletedTask;
         }
 
-        // Remove leading slash and convert to physical path
-        var relativePath = imagePath.TrimStart('/');
-        var physicalPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", relativePath.Replace('/', Path.DirectorySeparatorChar));
+        // Look in the same folder that SaveImageAsync uses
+        var physicalPath = Path.Combine(_imageFolder, Path.GetFileName(imagePath));
 
         if (File.Exists(physicalPath))
         {

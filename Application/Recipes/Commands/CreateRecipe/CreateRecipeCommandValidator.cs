@@ -41,7 +41,8 @@ public class CreateRecipeCommandValidator : AbstractValidator<CreateRecipeComman
 
         // Ingredients validation
         RuleFor(x => x.Ingredients)
-            .NotEmpty().WithMessage("At least one ingredient is required");
+            .NotEmpty().WithMessage("At least one ingredient is required")
+            .MustNotRepeatIngredients();
 
         // Validate each ingredient
         RuleForEach(x => x.Ingredients).ChildRules(ingredient =>

@@ -1,5 +1,6 @@
 ﻿using Application.Recipes.Commands.CreateRecipe;
 using Application.Recipes.Commands.DeleteRecipe;
+using Application.Recipes.Commands.RemoveRecipeImage;
 using Application.Recipes.Commands.UpdateRecipe;
 using Application.Recipes.Commands.UploadRecipeImage;
 using Application.Recipes.Queries.GetRecipeById;
@@ -140,6 +141,24 @@ public class RecipeController : ControllerBase
         }
 
         return Ok(new { ImageUrl = result.Data });
+    }
+
+    /// <summary>
+    /// Removes the image from a recipe
+    /// </summary>
+    /// <param name="id">Recipe ID</param>
+    [HttpDelete("{id:guid}/image")]
+    public async Task<IActionResult> RemoveRecipeImage(Guid id)
+    {
+        var command = new RemoveRecipeImageCommand { RecipeId = id };
+        var result = await _mediator.Send(command);
+
+        if (!result.IsSuccess)
+        {
+            return NotFound(new { Message = result.ErrorMessage });
+        }
+
+        return NoContent();
     }
 
     /// <summary>

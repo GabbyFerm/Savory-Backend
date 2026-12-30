@@ -10,11 +10,13 @@ namespace Application.Recipes.Commands.DeleteRecipe;
 public class DeleteRecipeCommandHandler : IRequestHandler<DeleteRecipeCommand, OperationResult>
 {
     private readonly IRecipeRepository _recipeRepository;
+    private readonly IImageService _imageService;
     private readonly ICurrentUserService _currentUserService;
 
-    public DeleteRecipeCommandHandler(IRecipeRepository recipeRepository, ICurrentUserService currentUserService)
+    public DeleteRecipeCommandHandler(IRecipeRepository recipeRepository, IImageService imageService, ICurrentUserService currentUserService)
     {
         _recipeRepository = recipeRepository;
+        _imageService = imageService;
         _currentUserService = currentUserService;
     }
 
@@ -42,6 +44,12 @@ public class DeleteRecipeCommandHandler : IRequestHandler<DeleteRecipeCommand, O
 
         await _recipeRepository.DeleteAsync(request.Id);
         await _recipeRepository.SaveChangesAsync();
+
+        // Delete the image last, so a failed save never leaves a recipe without its image
+        if (!string.IsNullOrWhiteSpace(recipe.ImagePath))
+        {
+            await _imageService.DeleteImageAsync(recipe.ImagePath);
+        }
 
         return OperationResult.Success();
     }
