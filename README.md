@@ -262,13 +262,20 @@ cd savory-backend
     "DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=SavoryDb;Trusted_Connection=true;TrustServerCertificate=true;"
   },
   "Jwt": {
-    "Key": "YourSecretKeyHereMinimum32CharactersLong!!!",
     "Issuer": "SavoryAPI",
     "Audience": "SavoryAPI",
     "ExpiresInMinutes": 60
   }
 }
 ```
+
+   Then store your own JWT key with user secrets, so it never ends up in Git. The API won't start without it, and it must be at least 32 characters:
+
+```bash
+dotnet user-secrets set "Jwt:Key" "write-your-own-long-random-key-here" --project Api
+```
+
+   In production, set the key as an environment variable named `Jwt__Key`.
 
 **3. Create database**
 
