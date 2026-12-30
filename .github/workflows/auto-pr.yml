@@ -1,0 +1,47 @@
+name: Auto Create Draft PR
+
+on:
+  push:
+    branches:
+      - develop # Runs after something is merged into develop
+
+# Without these, GitHub refuses to create the pull request
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  create-pr:
+    runs-on: ubuntu-latest
+
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+
+    steps:
+      # An open release PR picks up new commits from develop by itself
+      - name: Check if PR already exists
+        id: check-pr
+        run: |
+          OPEN_PRS=$(gh pr list --base main --head develop --json number --jq length)
+          echo "open_prs=$OPEN_PRS" >> "$GITHUB_OUTPUT"
+
+      # Only opens the PR. A person has to review and merge it.
+      - name: Create Pull Request
+        if: steps.check-pr.outputs.open_prs == '0'
+        run: |
+          gh pr create \
+            --base main \
+            --head develop \
+            --title "🚀 Release: Deploy to Production" \
+            --body "## Automatic release PR
+
+          This PR was created from the latest \`develop\` changes.
+
+          ### Before merging
+          - [ ] The build and tests pass
+          - [ ] Azure settings that the changes need are in place
+          - [ ] Database migrations are applied, if there are any
+
+          **Merging this PR deploys the API to Azure.**" \
+            --draft
