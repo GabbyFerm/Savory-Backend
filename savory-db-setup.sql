@@ -13,7 +13,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE TABLE [AspNetRoles] (
@@ -28,12 +28,14 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE TABLE [AspNetUsers] (
         [Id] uniqueidentifier NOT NULL,
         [AvatarColor] nvarchar(max) NULL,
+        [RefreshToken] nvarchar(max) NULL,
+        [RefreshTokenExpiryTime] datetime2 NULL,
         [UserName] nvarchar(256) NULL,
         [NormalizedUserName] nvarchar(256) NULL,
         [Email] nvarchar(256) NULL,
@@ -55,7 +57,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE TABLE [Categories] (
@@ -70,7 +72,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE TABLE [Ingredients] (
@@ -86,7 +88,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE TABLE [AspNetRoleClaims] (
@@ -102,7 +104,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE TABLE [AspNetUserClaims] (
@@ -118,7 +120,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE TABLE [AspNetUserLogins] (
@@ -134,7 +136,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE TABLE [AspNetUserRoles] (
@@ -149,7 +151,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE TABLE [AspNetUserTokens] (
@@ -165,7 +167,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE TABLE [Recipes] (
@@ -190,7 +192,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE TABLE [RecipeIngredients] (
@@ -206,18 +208,18 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'Id', N'CreatedAt', N'Name', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[Categories]'))
         SET IDENTITY_INSERT [Categories] ON;
     EXEC(N'INSERT INTO [Categories] ([Id], [CreatedAt], [Name], [UpdatedAt])
-    VALUES (''1cc14a78-acfd-45fd-9f62-019d11fbd84a'', ''2025-11-27T14:52:00.0468977Z'', N''Beverage'', NULL),
-    (''3eadde6e-6553-466f-944d-4619638bdcde'', ''2025-11-27T14:52:00.0468962Z'', N''Breakfast'', NULL),
-    (''4065924a-9276-449b-a4a8-3613d6902e6d'', ''2025-11-27T14:52:00.0468973Z'', N''Dinner'', NULL),
-    (''45960150-22bc-4373-9774-936d8649e3be'', ''2025-11-27T14:52:00.0468974Z'', N''Dessert'', NULL),
-    (''5ee86808-027e-4821-9dbc-c7e7e474c68f'', ''2025-11-27T14:52:00.0468971Z'', N''Lunch'', NULL),
-    (''703194bf-433f-42fb-ba97-fd7bf2da79c7'', ''2025-11-27T14:52:00.0468976Z'', N''Snack'', NULL)');
+    VALUES (''07e17bcd-b2c6-405a-ba83-a28b9815799a'', ''2025-12-05T14:37:32.6357279Z'', N''Lunch'', NULL),
+    (''20a3da38-9bb6-4856-b15c-250b2cc86811'', ''2025-12-05T14:37:32.6357299Z'', N''Snack'', NULL),
+    (''451028ec-8a05-4a05-a45f-17689585f758'', ''2025-12-05T14:37:32.6357301Z'', N''Beverage'', NULL),
+    (''71a588c0-3cba-477a-9dbf-72e935e4b905'', ''2025-12-05T14:37:32.6357282Z'', N''Dessert'', NULL),
+    (''8c694ec3-9735-4ce0-b7b8-241fc0990b0c'', ''2025-12-05T14:37:32.6357274Z'', N''Breakfast'', NULL),
+    (''f84d56cd-5d4c-4b2a-acc9-b85cf48c881d'', ''2025-12-05T14:37:32.6357281Z'', N''Dinner'', NULL)');
     IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'Id', N'CreatedAt', N'Name', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[Categories]'))
         SET IDENTITY_INSERT [Categories] OFF;
 END;
@@ -225,27 +227,27 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'Id', N'CreatedAt', N'Name', N'Unit', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[Ingredients]'))
         SET IDENTITY_INSERT [Ingredients] ON;
     EXEC(N'INSERT INTO [Ingredients] ([Id], [CreatedAt], [Name], [Unit], [UpdatedAt])
-    VALUES (''0031fc49-bffa-43bf-a3ac-186747d5a30d'', ''2025-11-27T14:52:00.0469154Z'', N''Milk'', N''ml'', NULL),
-    (''033f85a3-ed49-4904-84b5-d3ad3e7cf64b'', ''2025-11-27T14:52:00.0469137Z'', N''Butter'', N''g'', NULL),
-    (''1479d39f-1c79-45fd-afa2-bb1b310d3c44'', ''2025-11-27T14:52:00.0469143Z'', N''Tomato'', N''pcs'', NULL),
-    (''1f79f995-5c70-458a-9652-1fa1f67b04fe'', ''2025-11-27T14:52:00.0469141Z'', N''Garlic'', N''cloves'', NULL),
-    (''20e34178-e4b5-437d-b433-d9f5401c28fc'', ''2025-11-27T14:52:00.0469134Z'', N''Pasta'', N''g'', NULL),
-    (''2410c70c-b047-490d-bbef-cb1747976866'', ''2025-11-27T14:52:00.0469138Z'', N''Olive Oil'', N''ml'', NULL),
-    (''4e4a0dcc-121f-4154-a54d-a58a968bd629'', ''2025-11-27T14:52:00.0469148Z'', N''Eggs'', N''pcs'', NULL),
-    (''59774212-5dfe-4c3e-851b-542c25d58070'', ''2025-11-27T14:52:00.0469150Z'', N''Sugar'', N''g'', NULL),
-    (''5c36a30f-7d23-4980-af67-15568ad028c9'', ''2025-11-27T14:52:00.0469151Z'', N''Salt'', N''g'', NULL),
-    (''71392fb4-bce4-45b2-87e9-1d8bdcc5f964'', ''2025-11-27T14:52:00.0469136Z'', N''Rice'', N''g'', NULL),
-    (''7572461c-25dd-4fed-beb6-ad24d56a496e'', ''2025-11-27T14:52:00.0469140Z'', N''Parmesan'', N''g'', NULL),
-    (''775b8a55-790d-4d73-8bd3-366924668c08'', ''2025-11-27T14:52:00.0469146Z'', N''Chicken Breast'', N''g'', NULL),
-    (''874c853a-6c8b-43ff-9472-ad0348a5e57c'', ''2025-11-27T14:52:00.0469142Z'', N''Onion'', N''pcs'', NULL),
-    (''8a48d6f1-152e-4615-b58d-2f70343aa0ef'', ''2025-11-27T14:52:00.0469153Z'', N''Black Pepper'', N''g'', NULL),
-    (''cca0d0c1-06c6-4d97-aac7-76dfb24cf3ab'', ''2025-11-27T14:52:00.0469149Z'', N''Flour'', N''g'', NULL)');
+    VALUES (''11005718-e8d6-4373-bd25-c9aad043bb5a'', ''2025-12-05T14:37:32.6357490Z'', N''Garlic'', N''cloves'', NULL),
+    (''11d05171-ed14-4b50-a0c4-7e5d61d88f0f'', ''2025-12-05T14:37:32.6357481Z'', N''Pasta'', N''g'', NULL),
+    (''128e7dc4-6bc3-4ec2-9d9d-bad88b7e50a5'', ''2025-12-05T14:37:32.6357499Z'', N''Sugar'', N''g'', NULL),
+    (''3c2ff29f-8e44-42a3-b50f-f410c7e179fc'', ''2025-12-05T14:37:32.6357488Z'', N''Olive Oil'', N''ml'', NULL),
+    (''65599b80-9e5d-4e35-a06b-afe9b7f2ab4d'', ''2025-12-05T14:37:32.6357495Z'', N''Eggs'', N''pcs'', NULL),
+    (''6f2dd2b8-f0e7-40ae-a63d-1152b4b940b4'', ''2025-12-05T14:37:32.6357502Z'', N''Black Pepper'', N''to taste'', NULL),
+    (''8be265c9-f329-4e62-873f-cd71bae01b70'', ''2025-12-05T14:37:32.6357493Z'', N''Tomato'', N''pcs'', NULL),
+    (''8cd6b4fd-9cbf-4c33-948c-309ed277ee3e'', ''2025-12-05T14:37:32.6357482Z'', N''Rice'', N''g'', NULL),
+    (''927d9a6e-3f51-4353-8a7d-5d7884f36185'', ''2025-12-05T14:37:32.6357489Z'', N''Parmesan'', N''g'', NULL),
+    (''a4383a22-8f91-42bb-bb06-f511f81b9cdb'', ''2025-12-05T14:37:32.6357498Z'', N''Flour'', N''g'', NULL),
+    (''bda56feb-6825-46f5-a678-b29dd14498c5'', ''2025-12-05T14:37:32.6357492Z'', N''Onion'', N''pcs'', NULL),
+    (''cc1c3adb-b65f-4afe-b2c8-14d6f5eb34fb'', ''2025-12-05T14:37:32.6357503Z'', N''Milk'', N''ml'', NULL),
+    (''dfb950b7-30ff-4afd-9ec6-59be0a7211da'', ''2025-12-05T14:37:32.6357494Z'', N''Chicken Breast'', N''g'', NULL),
+    (''e7ca2aa1-faf1-4ec7-9a0c-0ec523ce2620'', ''2025-12-05T14:37:32.6357486Z'', N''Butter'', N''g'', NULL),
+    (''ec4cdf63-517a-4772-ad0d-a4f34d554ff7'', ''2025-12-05T14:37:32.6357501Z'', N''Salt'', N''to taste'', NULL)');
     IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'Id', N'CreatedAt', N'Name', N'Unit', N'UpdatedAt') AND [object_id] = OBJECT_ID(N'[Ingredients]'))
         SET IDENTITY_INSERT [Ingredients] OFF;
 END;
@@ -253,7 +255,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE INDEX [IX_AspNetRoleClaims_RoleId] ON [AspNetRoleClaims] ([RoleId]);
@@ -262,7 +264,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     EXEC(N'CREATE UNIQUE INDEX [RoleNameIndex] ON [AspNetRoles] ([NormalizedName]) WHERE [NormalizedName] IS NOT NULL');
@@ -271,7 +273,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE INDEX [IX_AspNetUserClaims_UserId] ON [AspNetUserClaims] ([UserId]);
@@ -280,7 +282,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE INDEX [IX_AspNetUserLogins_UserId] ON [AspNetUserLogins] ([UserId]);
@@ -289,7 +291,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE INDEX [IX_AspNetUserRoles_RoleId] ON [AspNetUserRoles] ([RoleId]);
@@ -298,7 +300,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE INDEX [EmailIndex] ON [AspNetUsers] ([NormalizedEmail]);
@@ -307,7 +309,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     EXEC(N'CREATE UNIQUE INDEX [UserNameIndex] ON [AspNetUsers] ([NormalizedUserName]) WHERE [NormalizedUserName] IS NOT NULL');
@@ -316,7 +318,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE INDEX [IX_RecipeIngredients_IngredientId] ON [RecipeIngredients] ([IngredientId]);
@@ -325,7 +327,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE INDEX [IX_Recipes_CategoryId] ON [Recipes] ([CategoryId]);
@@ -334,7 +336,7 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     CREATE INDEX [IX_Recipes_UserId] ON [Recipes] ([UserId]);
@@ -343,11 +345,11 @@ GO
 
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
-    WHERE [MigrationId] = N'20251127145200_SeedIngredients'
+    WHERE [MigrationId] = N'20251205143732_InitialCreate'
 )
 BEGIN
     INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
-    VALUES (N'20251127145200_SeedIngredients', N'8.0.22');
+    VALUES (N'20251205143732_InitialCreate', N'8.0.22');
 END;
 GO
 
