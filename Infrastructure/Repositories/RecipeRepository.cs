@@ -186,6 +186,13 @@ public class RecipeRepository : GenericRepository<Recipe>, IRecipeRepository
                     : query.OrderBy(r => r.Title);
                 break;
 
+            case "categoryname":
+                // Recipes in the same category are sorted by title
+                query = isDescending
+                    ? query.OrderByDescending(r => r.Category.Name).ThenBy(r => r.Title)
+                    : query.OrderBy(r => r.Category.Name).ThenBy(r => r.Title);
+                break;
+
             case "cooktime":
                 query = isDescending
                     ? query.OrderByDescending(r => r.CookTime)

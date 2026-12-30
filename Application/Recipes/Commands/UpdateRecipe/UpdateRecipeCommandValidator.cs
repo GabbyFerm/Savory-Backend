@@ -33,7 +33,7 @@ public class UpdateRecipeCommandValidator : AbstractValidator<UpdateRecipeComman
 
         // CookTime validation
         RuleFor(x => x.CookTime)
-            .GreaterThan(0).WithMessage("Cook time must be greater than 0");
+            .GreaterThanOrEqualTo(0).WithMessage("Cook time cannot be negative");
 
         // Servings validation
         RuleFor(x => x.Servings)
@@ -45,7 +45,8 @@ public class UpdateRecipeCommandValidator : AbstractValidator<UpdateRecipeComman
 
         // Ingredients validation
         RuleFor(x => x.Ingredients)
-            .NotEmpty().WithMessage("At least one ingredient is required");
+            .NotEmpty().WithMessage("At least one ingredient is required")
+            .MustNotRepeatIngredients();
 
         // Validate each ingredient
         RuleForEach(x => x.Ingredients).ChildRules(ingredient =>
