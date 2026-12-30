@@ -1,4 +1,5 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Extensions;
+using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
 using AutoMapper;
@@ -30,14 +31,14 @@ public class UpdateProfileCommandHandler : IRequestHandler<UpdateProfileCommand,
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<UserProfileDto>.Failure("User not authenticated");
+            return OperationResult<UserProfileDto>.Failure("User not authenticated", ErrorType.Unauthorized);
         }
 
         // Get user from database
         var user = await _userManager.FindByIdAsync(userId.Value.ToString());
         if (user == null)
         {
-            return OperationResult<UserProfileDto>.Failure("User not found");
+            return OperationResult<UserProfileDto>.Failure("User not found", ErrorType.Unauthorized);
         }
 
         // Update username if provided
@@ -53,7 +54,7 @@ public class UpdateProfileCommandHandler : IRequestHandler<UpdateProfileCommand,
             var existingUser = await _userManager.FindByEmailAsync(request.Email);
             if (existingUser != null && existingUser.Id != user.Id)
             {
-                return OperationResult<UserProfileDto>.Failure("Email is already taken");
+                return OperationResult<UserProfileDto>.Failure("Email is already taken", ErrorType.Conflict);
             }
 
             user.Email = request.Email;
@@ -70,7 +71,8 @@ public class UpdateProfileCommandHandler : IRequestHandler<UpdateProfileCommand,
         if (!result.Succeeded)
         {
             return OperationResult<UserProfileDto>.Failure(
-                string.Join(", ", result.Errors.Select(e => e.Description)));
+                string.Join(", ", result.Errors.Select(e => e.Description)),
+                result.GetErrorType());
         }
 
         // Return updated profile

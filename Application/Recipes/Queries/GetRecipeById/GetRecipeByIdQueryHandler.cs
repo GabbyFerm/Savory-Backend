@@ -28,22 +28,16 @@ public class GetRecipeByIdQueryHandler : IRequestHandler<GetRecipeByIdQuery, Ope
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<RecipeDto>.Failure("User not authenticated");
+            return OperationResult<RecipeDto>.Failure("User not authenticated", ErrorType.Unauthorized);
         }
 
         // Get recipe with full details (includes category and ingredients)
         var recipe = await _recipeRepository.GetRecipeWithDetailsAsync(request.Id);
 
         // Check if recipe exists
-        if (recipe == null)
+        if (recipe == null || recipe.UserId != userId.Value)
         {
-            return OperationResult<RecipeDto>.Failure("Recipe not found");
-        }
-
-        // Authorization check - user can only view their own recipes
-        if (recipe.UserId != userId.Value)
-        {
-            return OperationResult<RecipeDto>.Failure("You can only view your own recipes");
+            return OperationResult<RecipeDto>.Failure("Recipe not found", ErrorType.NotFound);
         }
 
         // Map to DTO

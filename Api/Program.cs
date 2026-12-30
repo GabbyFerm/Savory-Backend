@@ -1,5 +1,5 @@
 ﻿using Api.Configuration;
-using Api.Middleware;
+using Api.ExceptionHandlers;
 using Application;
 using Infrastructure;
 using Serilog;
@@ -56,6 +56,12 @@ namespace Api
         {
             // API Layer - Controllers and API-specific services
             services.AddControllers();
+
+            // Errors - every error uses the ProblemDetails format. The handlers run in this order
+            services.AddProblemDetails();
+            services.AddExceptionHandler<ValidationExceptionHandler>();
+            services.AddExceptionHandler<UnexpectedExceptionHandler>();
+
             services.AddEndpointsApiExplorer();
             services.AddSwaggerConfiguration();
             services.AddCorsConfiguration();
@@ -76,12 +82,17 @@ namespace Api
                 app.UseSwaggerUI();
             }
 
+            // Logs every request. Comes before the error handling, so that it logs the final status code
+            app.UseSerilogRequestLogging();
+
             // Global exception handling (must be early in pipeline)
-            app.UseMiddleware<ExceptionHandlingMiddleware>();
+            app.UseExceptionHandler();
+
+            // Adds ProblemDetails to errors without a body, such as 401 when no token is sent
+            app.UseStatusCodePages();
 
             // Standard middleware
             app.UseHttpsRedirection();
-            app.UseSerilogRequestLogging();
 
             // CORS - use appropriate policy based on environment
             var corsPolicy = app.Environment.IsDevelopment() ? "Development" : "Production";

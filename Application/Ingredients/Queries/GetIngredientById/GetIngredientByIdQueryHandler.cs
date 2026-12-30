@@ -26,7 +26,7 @@ public class GetIngredientByIdQueryHandler : IRequestHandler<GetIngredientByIdQu
 
         if (ingredient == null)
         {
-            return OperationResult<IngredientDto>.Failure("Ingredient not found");
+            return OperationResult<IngredientDto>.Failure("Ingredient not found", ErrorType.NotFound);
         }
 
         var ingredientDto = _mapper.Map<IngredientDto>(ingredient);
