@@ -1,4 +1,6 @@
-﻿using Application.Common.Behaviours;
+﻿using Application.Auth.Services;
+using Application.Common.Behaviours;
+using Application.Interfaces;
 using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
@@ -31,6 +33,9 @@ public static class DependencyInjection
 
         // Register AutoMapper
         services.AddAutoMapper(Assembly.GetExecutingAssembly());
+
+        // Register services
+        services.AddScoped<IAuthSessionService, AuthSessionService>();
 
         return services;
     }

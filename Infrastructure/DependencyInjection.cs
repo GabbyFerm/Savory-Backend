@@ -43,6 +43,10 @@ public static class DependencyInjection
 
             // User settings
             options.User.RequireUniqueEmail = true;
+
+            // Lockout settings - stops someone from guessing a password over and over
+            options.Lockout.MaxFailedAccessAttempts = 5;
+            options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
         })
             .AddEntityFrameworkStores<ApplicationDbContext>()
             .AddDefaultTokenProviders();

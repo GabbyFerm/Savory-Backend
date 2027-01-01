@@ -23,7 +23,12 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
                 ["Jwt:Key"] = "ThisIsATestSecretKeyForJWTTokensMinimum32CharactersLong!!!",
                 ["Jwt:Issuer"] = "SavoryAPI",
                 ["Jwt:Audience"] = "SavoryAPI",
-                ["Jwt:ExpiresInMinutes"] = "60"
+                ["Jwt:ExpiresInMinutes"] = "60",
+
+                // All tests come from the same address, so they would reach the normal limits
+                ["RateLimiting:RequestsPerMinute"] = "10000",
+                ["RateLimiting:PasswordAttemptsPerMinute"] = "10000",
+                ["RateLimiting:RegistrationsPerHour"] = "10000"
             })
             .Build());
 
