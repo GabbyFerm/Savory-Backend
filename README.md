@@ -34,7 +34,6 @@ Savory is a personal recipe manager built with .NET 10 and Clean Architecture pr
 - ASP.NET Core Identity (JWT Authentication)
 - MediatR (CQRS Pattern)
 - FluentValidation
-- AutoMapper
 - Serilog (Logging)
 - xUnit + Moq + FluentAssertions (Testing)
 
@@ -106,7 +105,7 @@ This project follows **Clean Architecture** with **CQRS** pattern:
 
 - ✅ **11 unit tests**
   - Handler tests (Create, Update, Delete, GetById)
-  - Mapping tests (AutoMapper configuration)
+  - Mapping tests (entities to DTOs)
 - ✅ **3 integration tests**
   - Auth flow (Register → Login → Access protected endpoint)
   - Recipe CRUD (Create and retrieve recipe)
@@ -355,7 +354,7 @@ dotnet test Tests/InfrastructureTests
 - UpdateRecipeCommandHandler - success & authorization failures
 - DeleteRecipeCommandHandler - success & not found scenarios
 - GetRecipeByIdQueryHandler - success & authorization failures
-- AutoMapper configuration validation
+- Mapping from entities to DTOs
 - Entity mappings (Recipe, Ingredient, Category)
 
 **Integration Tests (3 total):**

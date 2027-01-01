@@ -1,7 +1,6 @@
 ﻿using Application.Common.Models;
 using Application.Interfaces;
 using Application.Recipes.Queries.GetRecipeById;
-using AutoMapper;
 using Domain.Entities;
 using FluentAssertions;
 using Moq;
@@ -11,19 +10,16 @@ namespace Tests.ApplicationTests.Queries;
 public class GetRecipeByIdQueryHandlerTests
 {
     private readonly Mock<IRecipeRepository> _mockRecipeRepository;
-    private readonly Mock<IMapper> _mockMapper;
     private readonly Mock<ICurrentUserService> _mockCurrentUserService;
     private readonly GetRecipeByIdQueryHandler _handler;
 
     public GetRecipeByIdQueryHandlerTests()
     {
         _mockRecipeRepository = new Mock<IRecipeRepository>();
-        _mockMapper = new Mock<IMapper>();
         _mockCurrentUserService = new Mock<ICurrentUserService>();
 
         _handler = new GetRecipeByIdQueryHandler(
             _mockRecipeRepository.Object,
-            _mockMapper.Object,
             _mockCurrentUserService.Object);
     }
 
@@ -40,14 +36,12 @@ public class GetRecipeByIdQueryHandlerTests
         {
             Id = recipeId,
             UserId = userId,
-            Title = "Test Recipe"
+            Title = "Test Recipe",
+            Category = new Category { Name = "Breakfast" }
         };
 
         _mockRecipeRepository.Setup(x => x.GetRecipeWithDetailsAsync(recipeId))
             .ReturnsAsync(recipe);
-
-        _mockMapper.Setup(x => x.Map<Application.DTOs.RecipeDto>(recipe))
-            .Returns(new Application.DTOs.RecipeDto { Id = recipeId, Title = "Test Recipe" });
 
         var query = new GetRecipeByIdQuery { Id = recipeId };
 

@@ -1,8 +1,8 @@
 ﻿using Application.Common.Extensions;
+using Application.Common.Mappings;
 using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
-using AutoMapper;
 using Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
@@ -16,13 +16,11 @@ public class UpdateProfileCommandHandler : IRequestHandler<UpdateProfileCommand,
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly ICurrentUserService _currentUserService;
-    private readonly IMapper _mapper;
 
-    public UpdateProfileCommandHandler(UserManager<ApplicationUser> userManager, ICurrentUserService currentUserService, IMapper mapper)
+    public UpdateProfileCommandHandler(UserManager<ApplicationUser> userManager, ICurrentUserService currentUserService)
     {
         _userManager = userManager;
         _currentUserService = currentUserService;
-        _mapper = mapper;
     }
 
     public async Task<OperationResult<UserProfileDto>> Handle(UpdateProfileCommand request, CancellationToken cancellationToken)
@@ -76,7 +74,7 @@ public class UpdateProfileCommandHandler : IRequestHandler<UpdateProfileCommand,
         }
 
         // Return updated profile
-        var userDto = _mapper.Map<UserProfileDto>(user);
+        var userDto = user.ToDto();
         return OperationResult<UserProfileDto>.Success(userDto);
     }
 }
