@@ -1,6 +1,6 @@
+using Application.Common.Mappings;
 using Application.DTOs;
 using Application.Interfaces;
-using AutoMapper;
 using Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 
@@ -16,13 +16,11 @@ public class AuthSessionService : IAuthSessionService
 
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly IJwtService _jwtService;
-    private readonly IMapper _mapper;
 
-    public AuthSessionService(UserManager<ApplicationUser> userManager, IJwtService jwtService, IMapper mapper)
+    public AuthSessionService(UserManager<ApplicationUser> userManager, IJwtService jwtService)
     {
         _userManager = userManager;
         _jwtService = jwtService;
-        _mapper = mapper;
     }
 
     public async Task<AuthResponseDto> StartAsync(ApplicationUser user)
@@ -39,7 +37,7 @@ public class AuthSessionService : IAuthSessionService
         {
             AccessToken = accessToken,
             RefreshToken = refreshToken,
-            User = _mapper.Map<UserProfileDto>(user)
+            User = user.ToDto()
         };
     }
 

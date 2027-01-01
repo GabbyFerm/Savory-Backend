@@ -1,7 +1,7 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Mappings;
+using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
-using AutoMapper;
 using Domain.Entities;
 using MediatR;
 
@@ -14,18 +14,15 @@ public class CreateRecipeCommandHandler : IRequestHandler<CreateRecipeCommand, O
 {
     private readonly IRecipeRepository _recipeRepository;
     private readonly IIngredientRepository _ingredientRepository;
-    private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
 
     public CreateRecipeCommandHandler(
         IRecipeRepository recipeRepository,
         IIngredientRepository ingredientRepository,
-        IMapper mapper,
         ICurrentUserService currentUserService)
     {
         _recipeRepository = recipeRepository;
         _ingredientRepository = ingredientRepository;
-        _mapper = mapper;
         _currentUserService = currentUserService;
     }
 
@@ -79,7 +76,7 @@ public class CreateRecipeCommandHandler : IRequestHandler<CreateRecipeCommand, O
         var createdRecipe = await _recipeRepository.GetRecipeWithDetailsAsync(recipe.Id);
 
         // Map to DTO
-        var recipeDto = _mapper.Map<RecipeDto>(createdRecipe);
+        var recipeDto = createdRecipe!.ToDto(); // Not null, it was saved just above
 
         // Return success with created recipe
         return OperationResult<RecipeDto>.Success(recipeDto);

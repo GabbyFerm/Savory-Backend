@@ -1,6 +1,5 @@
 ﻿using Application.Interfaces;
 using Application.Recipes.Commands.CreateRecipe;
-using AutoMapper;
 using Domain.Entities;
 using FluentAssertions;
 using Moq;
@@ -11,7 +10,6 @@ public class CreateRecipeCommandHandlerTests
 {
     private readonly Mock<IRecipeRepository> _mockRecipeRepository;
     private readonly Mock<IIngredientRepository> _mockIngredientRepository;
-    private readonly Mock<IMapper> _mockMapper;
     private readonly Mock<ICurrentUserService> _mockCurrentUserService;
     private readonly CreateRecipeCommandHandler _handler;
 
@@ -19,13 +17,11 @@ public class CreateRecipeCommandHandlerTests
     {
         _mockRecipeRepository = new Mock<IRecipeRepository>();
         _mockIngredientRepository = new Mock<IIngredientRepository>();
-        _mockMapper = new Mock<IMapper>();
         _mockCurrentUserService = new Mock<ICurrentUserService>();
 
         _handler = new CreateRecipeCommandHandler(
             _mockRecipeRepository.Object,
             _mockIngredientRepository.Object,
-            _mockMapper.Object,
             _mockCurrentUserService.Object);
     }
 
@@ -60,14 +56,12 @@ public class CreateRecipeCommandHandlerTests
         {
             Id = recipeId,
             UserId = userId,
-            Title = command.Title
+            Title = command.Title,
+            Category = new Category { Name = "Breakfast" }
         };
 
         _mockRecipeRepository.Setup(x => x.GetRecipeWithDetailsAsync(It.IsAny<Guid>()))
             .ReturnsAsync(recipe);
-
-        _mockMapper.Setup(x => x.Map<Application.DTOs.RecipeDto>(It.IsAny<Recipe>()))
-            .Returns(new Application.DTOs.RecipeDto { Id = recipeId, Title = command.Title });
 
         // Act
         var result = await _handler.Handle(command, CancellationToken.None);

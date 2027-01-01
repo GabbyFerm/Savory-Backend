@@ -1,7 +1,7 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Mappings;
+using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
-using AutoMapper;
 using MediatR;
 
 namespace Application.Recipes.Queries.GetUserRecipes;
@@ -12,13 +12,11 @@ namespace Application.Recipes.Queries.GetUserRecipes;
 public class GetRecipesQueryHandler : IRequestHandler<GetRecipesQuery, OperationResult<PagedResult<RecipeDto>>>
 {
     private readonly IRecipeRepository _recipeRepository;
-    private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
 
-    public GetRecipesQueryHandler(IRecipeRepository recipeRepository, IMapper mapper, ICurrentUserService currentUserService)
+    public GetRecipesQueryHandler(IRecipeRepository recipeRepository, ICurrentUserService currentUserService)
     {
         _recipeRepository = recipeRepository;
-        _mapper = mapper;
         _currentUserService = currentUserService;
     }
 
@@ -44,7 +42,7 @@ public class GetRecipesQueryHandler : IRequestHandler<GetRecipesQuery, Operation
             pageNumber,
             pageSize);
 
-        var recipeDtos = _mapper.Map<IEnumerable<RecipeDto>>(recipes);
+        var recipeDtos = recipes.Select(recipe => recipe.ToDto()).ToList();
 
         var pagedResult = new PagedResult<RecipeDto>
         {

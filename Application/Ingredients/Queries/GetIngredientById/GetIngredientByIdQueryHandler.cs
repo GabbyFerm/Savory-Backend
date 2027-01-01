@@ -1,7 +1,7 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Mappings;
+using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
-using AutoMapper;
 using MediatR;
 
 namespace Application.Ingredients.Queries.GetIngredientById;
@@ -12,16 +12,13 @@ namespace Application.Ingredients.Queries.GetIngredientById;
 public class GetIngredientByIdQueryHandler : IRequestHandler<GetIngredientByIdQuery, OperationResult<IngredientDto>>
 {
     private readonly IIngredientRepository _ingredientRepository;
-    private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
 
     public GetIngredientByIdQueryHandler(
         IIngredientRepository ingredientRepository,
-        IMapper mapper,
         ICurrentUserService currentUserService)
     {
         _ingredientRepository = ingredientRepository;
-        _mapper = mapper;
         _currentUserService = currentUserService;
     }
 
@@ -41,7 +38,7 @@ public class GetIngredientByIdQueryHandler : IRequestHandler<GetIngredientByIdQu
             return OperationResult<IngredientDto>.Failure("Ingredient not found", ErrorType.NotFound);
         }
 
-        var ingredientDto = _mapper.Map<IngredientDto>(ingredient);
+        var ingredientDto = ingredient.ToDto();
 
         return OperationResult<IngredientDto>.Success(ingredientDto);
     }

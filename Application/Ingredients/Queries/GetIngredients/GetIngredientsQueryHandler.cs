@@ -1,7 +1,7 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Mappings;
+using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
-using AutoMapper;
 using MediatR;
 
 namespace Application.Ingredients.Queries.GetIngredients;
@@ -12,16 +12,13 @@ namespace Application.Ingredients.Queries.GetIngredients;
 public class GetIngredientsQueryHandler : IRequestHandler<GetIngredientsQuery, OperationResult<List<IngredientDto>>>
 {
     private readonly IIngredientRepository _ingredientRepository;
-    private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
 
     public GetIngredientsQueryHandler(
         IIngredientRepository ingredientRepository,
-        IMapper mapper,
         ICurrentUserService currentUserService)
     {
         _ingredientRepository = ingredientRepository;
-        _mapper = mapper;
         _currentUserService = currentUserService;
     }
 
@@ -36,7 +33,7 @@ public class GetIngredientsQueryHandler : IRequestHandler<GetIngredientsQuery, O
         // Shared ingredients plus the user's own, or only the user's own
         var ingredients = await _ingredientRepository.ListForUserAsync(userId.Value, request.SearchTerm, request.OnlyOwn);
 
-        var ingredientDtos = _mapper.Map<List<IngredientDto>>(ingredients);
+        var ingredientDtos = ingredients.Select(ingredient => ingredient.ToDto()).ToList();
 
         return OperationResult<List<IngredientDto>>.Success(ingredientDtos);
     }

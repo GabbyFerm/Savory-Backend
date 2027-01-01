@@ -1,7 +1,7 @@
+using Application.Common.Mappings;
 using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
-using AutoMapper;
 using MediatR;
 
 namespace Application.Ingredients.Commands.RenameIngredient;
@@ -12,16 +12,13 @@ namespace Application.Ingredients.Commands.RenameIngredient;
 public class RenameIngredientCommandHandler : IRequestHandler<RenameIngredientCommand, OperationResult<IngredientDto>>
 {
     private readonly IIngredientRepository _ingredientRepository;
-    private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
 
     public RenameIngredientCommandHandler(
         IIngredientRepository ingredientRepository,
-        IMapper mapper,
         ICurrentUserService currentUserService)
     {
         _ingredientRepository = ingredientRepository;
-        _mapper = mapper;
         _currentUserService = currentUserService;
     }
 
@@ -59,6 +56,6 @@ public class RenameIngredientCommandHandler : IRequestHandler<RenameIngredientCo
 
         await _ingredientRepository.SaveChangesAsync();
 
-        return OperationResult<IngredientDto>.Success(_mapper.Map<IngredientDto>(ingredient));
+        return OperationResult<IngredientDto>.Success(ingredient.ToDto());
     }
 }

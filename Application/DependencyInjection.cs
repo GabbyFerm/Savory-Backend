@@ -31,9 +31,6 @@ public static class DependencyInjection
         // Register FluentValidation validators
         services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
-        // Register AutoMapper
-        services.AddAutoMapper(Assembly.GetExecutingAssembly());
-
         // Register services
         services.AddScoped<IAuthSessionService, AuthSessionService>();
 

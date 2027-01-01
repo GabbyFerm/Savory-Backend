@@ -1,7 +1,7 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Mappings;
+using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
-using AutoMapper;
 using Domain.Entities;
 using MediatR;
 
@@ -14,18 +14,15 @@ public class UpdateRecipeCommandHandler : IRequestHandler<UpdateRecipeCommand, O
 {
     private readonly IRecipeRepository _recipeRepository;
     private readonly IIngredientRepository _ingredientRepository;
-    private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
 
     public UpdateRecipeCommandHandler(
         IRecipeRepository recipeRepository,
         IIngredientRepository ingredientRepository,
-        IMapper mapper,
         ICurrentUserService currentUserService)
     {
         _recipeRepository = recipeRepository;
         _ingredientRepository = ingredientRepository;
-        _mapper = mapper;
         _currentUserService = currentUserService;
     }
 
@@ -83,7 +80,7 @@ public class UpdateRecipeCommandHandler : IRequestHandler<UpdateRecipeCommand, O
 
         // Load the updated recipe with full details
         var updatedRecipe = await _recipeRepository.GetRecipeWithDetailsAsync(recipe.Id);
-        var recipeDto = _mapper.Map<RecipeDto>(updatedRecipe);
+        var recipeDto = updatedRecipe!.ToDto(); // Not null, it was saved just above
 
         // Return success with updated recipe
         return OperationResult<RecipeDto>.Success(recipeDto);
