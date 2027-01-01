@@ -33,8 +33,8 @@ public class GetIngredientsQueryHandler : IRequestHandler<GetIngredientsQuery, O
             return OperationResult<List<IngredientDto>>.Failure("User not authenticated", ErrorType.Unauthorized);
         }
 
-        // Shared ingredients plus the user's own
-        var ingredients = await _ingredientRepository.ListForUserAsync(userId.Value, request.SearchTerm);
+        // Shared ingredients plus the user's own, or only the user's own
+        var ingredients = await _ingredientRepository.ListForUserAsync(userId.Value, request.SearchTerm, request.OnlyOwn);
 
         var ingredientDtos = _mapper.Map<List<IngredientDto>>(ingredients);
 
