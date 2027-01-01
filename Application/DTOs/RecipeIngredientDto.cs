@@ -21,7 +21,7 @@ public class RecipeIngredientDto
     public decimal Quantity { get; set; }
 
     /// <summary>
-    /// Unit of measurement (g, ml, pcs, etc.)
+    /// Unit in this recipe, or the ingredient's usual unit if the recipe has none of its own
     /// </summary>
     public string Unit { get; set; } = string.Empty;
 }

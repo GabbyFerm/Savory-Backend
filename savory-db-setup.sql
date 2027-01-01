@@ -367,3 +367,24 @@ END;
 COMMIT;
 GO
 
+BEGIN TRANSACTION;
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20270101133208_AddRecipeIngredientUnit'
+)
+BEGIN
+    ALTER TABLE [RecipeIngredients] ADD [Unit] nvarchar(20) NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20270101133208_AddRecipeIngredientUnit'
+)
+BEGIN
+    INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+    VALUES (N'20270101133208_AddRecipeIngredientUnit', N'10.0.16');
+END;
+
+COMMIT;
+GO
+
