@@ -1,5 +1,3 @@
-using Application.Common.Models;
-using Application.DTOs;
 using FluentAssertions;
 using System.Net;
 using System.Net.Http.Json;
@@ -8,7 +6,7 @@ using System.Text.Json;
 namespace Tests.InfrastructureTests;
 
 /// <summary>
-/// Checks the /api/v1 addresses, and that the old ones still work until the frontend has moved
+/// Checks the /api/v1 addresses, and that the old ones are gone
 /// </summary>
 public class RouteTests : IntegrationTestBase
 {
@@ -22,13 +20,7 @@ public class RouteTests : IntegrationTestBase
     [InlineData("/api/v1/ingredients")]
     [InlineData("/api/v1/profile")]
     [InlineData("/api/v1/dashboard/stats")]
-    [InlineData("/api/recipe")]
-    [InlineData("/api/Recipe")]
-    [InlineData("/api/category")]
-    [InlineData("/api/ingredient")]
-    [InlineData("/api/profile")]
-    [InlineData("/api/dashboard/stats")]
-    public async Task Get_OnNewAndOldAddress_ShouldReturnOk(string address)
+    public async Task Get_ShouldReturnOk(string address)
     {
         await LogInAsNewUserAsync();
 
@@ -37,25 +29,28 @@ public class RouteTests : IntegrationTestBase
         response.StatusCode.Should().Be(HttpStatusCode.OK);
     }
 
-    [Fact]
-    public async Task OldAddress_ShouldKeepTheQueryString()
+    [Theory]
+    [InlineData("/api/recipe")]
+    [InlineData("/api/Recipe")]
+    [InlineData("/api/category")]
+    [InlineData("/api/ingredient")]
+    [InlineData("/api/profile")]
+    [InlineData("/api/dashboard/stats")]
+    public async Task Get_OnOldAddress_ShouldReturnNotFound(string address)
     {
         await LogInAsNewUserAsync();
 
-        var page = await Client.GetFromJsonAsync<PagedResult<RecipeDto>>("/api/recipe?pageNumber=2&pageSize=5");
+        var response = await Client.GetAsync(address);
 
-        page!.PageNumber.Should().Be(2);
-        page.PageSize.Should().Be(5);
+        response.StatusCode.Should().Be(HttpStatusCode.NotFound);
     }
 
-    [Theory]
-    [InlineData("/api/v1/ingredients")]
-    [InlineData("/api/ingredient")]
-    public async Task Create_ShouldReturnTheNewAddressOfWhatWasCreated(string address)
+    [Fact]
+    public async Task Create_ShouldReturnTheAddressOfWhatWasCreated()
     {
         await LogInAsNewUserAsync();
 
-        var response = await Client.PostAsJsonAsync(address, new { name = CreateUniqueName(), unit = "g" });
+        var response = await Client.PostAsJsonAsync("/api/v1/ingredients", new { name = CreateUniqueName(), unit = "g" });
 
         response.StatusCode.Should().Be(HttpStatusCode.Created);
         response.Headers.Location!.AbsolutePath.Should().StartWith("/api/v1/ingredients/");
@@ -63,7 +58,7 @@ public class RouteTests : IntegrationTestBase
     }
 
     [Fact]
-    public async Task Swagger_ShouldOnlyShowTheNewAddresses()
+    public async Task Swagger_ShouldOnlyShowV1Addresses()
     {
         // Swagger is only turned on in Development and Production, and the tests run as Development
         var swagger = await Client.GetFromJsonAsync<JsonElement>("/swagger/v1/swagger.json");
