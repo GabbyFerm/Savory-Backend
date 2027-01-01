@@ -23,7 +23,14 @@ public static class DependencyInjection
         services.AddDbContext<ApplicationDbContext>(options =>
             options.UseSqlServer(
                 configuration.GetConnectionString("DefaultConnection"),
-                b => b.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName)));
+                sqlServer =>
+                {
+                    sqlServer.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName);
+
+                    // The free Azure database sleeps when nobody uses it. The first request wakes it up,
+                    // so try again for a while instead of answering with an error right away.
+                    sqlServer.EnableRetryOnFailure();
+                }));
 
         services.AddIdentity<ApplicationUser, IdentityRole<Guid>>(options =>
         {
