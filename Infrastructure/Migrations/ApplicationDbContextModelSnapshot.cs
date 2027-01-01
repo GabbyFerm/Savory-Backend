@@ -352,6 +352,11 @@ namespace Infrastructure.Migrations
                     b.Property<Guid>("IngredientId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("Position")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
                     b.Property<decimal>("Quantity")
                         .HasColumnType("decimal(18,2)");
 
