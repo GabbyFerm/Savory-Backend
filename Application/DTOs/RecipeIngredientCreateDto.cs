@@ -14,4 +14,9 @@ public class RecipeIngredientCreateDto
     /// Quantity of ingredient
     /// </summary>
     public decimal Quantity { get; set; }
+
+    /// <summary>
+    /// Unit in this recipe (tsp, as needed, etc.). Leave it out to use the ingredient's usual unit
+    /// </summary>
+    public string? Unit { get; set; }
 }

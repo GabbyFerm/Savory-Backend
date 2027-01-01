@@ -1,4 +1,5 @@
 using Application.DTOs;
+using Application.Ingredients;
 using Domain.Entities;
 
 namespace Application.Common.Mappings;
@@ -33,6 +34,18 @@ public static class RecipeMappings
         IngredientId = recipeIngredient.IngredientId,
         IngredientName = recipeIngredient.Ingredient.Name,
         Quantity = recipeIngredient.Quantity,
-        Unit = recipeIngredient.Ingredient.Unit
+        Unit = recipeIngredient.Unit ?? recipeIngredient.Ingredient.Unit
+    };
+
+    /// <summary>
+    /// Turns an ingredient row from a request into what is saved with the recipe
+    /// </summary>
+    public static RecipeIngredient ToEntity(this RecipeIngredientCreateDto ingredientDto, Guid recipeId) => new()
+    {
+        RecipeId = recipeId,
+        IngredientId = ingredientDto.IngredientId,
+        // "As needed" has no amount, so a number that was sent by mistake is not saved
+        Quantity = IngredientUnits.HasNoQuantity(ingredientDto.Unit) ? 0 : ingredientDto.Quantity,
+        Unit = ingredientDto.Unit?.ToLowerInvariant()
     };
 }

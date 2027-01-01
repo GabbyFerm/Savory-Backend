@@ -145,7 +145,7 @@ This project follows **Clean Architecture** with **CQRS** pattern:
 
 - Id (Guid, PK)
 - Name (string, max 100)
-- Unit (string, max 20) - "g", "ml", "pcs", etc.
+- Unit (string, max 20) - the usual unit: "g", "ml", "pcs", etc.
 - OwnerId (Guid, nullable, FK → User) - empty for shared ingredients
 - CreatedAt (DateTime)
 - RecipeIngredients (Collection)
@@ -155,6 +155,7 @@ This project follows **Clean Architecture** with **CQRS** pattern:
 - RecipeId (Guid, PK, FK → Recipe)
 - IngredientId (Guid, PK, FK → Ingredient)
 - Quantity (decimal)
+- Unit (string, max 20, nullable) - the unit in this recipe, empty for the ingredient's usual unit
 
 **Category**
 

@@ -60,12 +60,7 @@ public class CreateRecipeCommandHandler : IRequestHandler<CreateRecipeCommand, O
         // Add ingredients to recipe
         foreach (var ingredientDto in request.Ingredients)
         {
-            recipe.RecipeIngredients.Add(new RecipeIngredient
-            {
-                RecipeId = recipe.Id,
-                IngredientId = ingredientDto.IngredientId,
-                Quantity = ingredientDto.Quantity
-            });
+            recipe.RecipeIngredients.Add(ingredientDto.ToEntity(recipe.Id));
         }
 
         // Save to database
