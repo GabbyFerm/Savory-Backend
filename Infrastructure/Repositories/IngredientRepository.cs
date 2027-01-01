@@ -11,7 +11,7 @@ public class IngredientRepository : GenericRepository<Ingredient>, IIngredientRe
     {
     }
 
-    public async Task<List<Ingredient>> ListForUserAsync(Guid userId, string? searchTerm)
+    public async Task<List<Ingredient>> ListForUserAsync(Guid userId, string? searchTerm, bool onlyOwn = false)
     {
         var ingredients = VisibleTo(userId);
 
@@ -21,7 +21,12 @@ public class IngredientRepository : GenericRepository<Ingredient>, IIngredientRe
             ingredients = ingredients.Where(i => i.Name.ToLower().Contains(lowerSearchTerm));
         }
 
-        return await ingredients.ToListAsync();
+        if (onlyOwn)
+        {
+            ingredients = ingredients.Where(i => i.OwnerId == userId);
+        }
+
+        return await ingredients.OrderBy(i => i.Name).ToListAsync();
     }
 
     public async Task<Ingredient?> GetByIdForUserAsync(Guid ingredientId, Guid userId)
@@ -43,6 +48,11 @@ public class IngredientRepository : GenericRepository<Ingredient>, IIngredientRe
 
         // A lower count means that an id is unknown or belongs to someone else
         return availableCount == uniqueIds.Count;
+    }
+
+    public async Task<int> CountRecipesWithIngredientAsync(Guid ingredientId)
+    {
+        return await _context.RecipeIngredients.CountAsync(ri => ri.IngredientId == ingredientId);
     }
 
     /// <summary>

@@ -74,7 +74,7 @@ This project follows **Clean Architecture** with **CQRS** pattern:
 - ✅ User registration and authentication with JWT tokens
 - ✅ User profile management (username, email, password, avatar color)
 - ✅ Recipe CRUD operations (Create, Read, Update, Delete)
-- ✅ Ingredient management (Create, List, Search): a shared starter list, plus private ingredients that only their maker can see
+- ✅ Ingredient management (Create, Rename, Delete, List, Search): a shared starter list, plus private ingredients that only their maker can see
 - ✅ Category listing (Read-only, seeded data)
 - ✅ Recipe image upload (jpg, png, webp - max 5MB)
 - ✅ Global error handling with structured responses
@@ -221,11 +221,14 @@ DELETE /api/v1/recipes/{id}/image      # Remove recipe image
 GET    /api/v1/ingredients             # Get the shared ingredients and your own
 GET    /api/v1/ingredients/{id}        # Get single ingredient
 POST   /api/v1/ingredients             # Create a private ingredient
+PATCH  /api/v1/ingredients/{id}        # Rename your own ingredient
+DELETE /api/v1/ingredients/{id}        # Delete your own ingredient, if no recipe uses it
 ```
 
 **Query Parameters:**
 
 - `?searchTerm={text}` - Search ingredients by name
+- `?onlyOwn=true` - Leave out the shared ingredients
 
 ### Categories
 

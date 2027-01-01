@@ -13,4 +13,9 @@ public class GetIngredientsQuery : IRequest<OperationResult<List<IngredientDto>>
     /// Optional search term to filter ingredients by name
     /// </summary>
     public string? SearchTerm { get; set; }
+
+    /// <summary>
+    /// True to leave out the shared ingredients
+    /// </summary>
+    public bool OnlyOwn { get; set; }
 }

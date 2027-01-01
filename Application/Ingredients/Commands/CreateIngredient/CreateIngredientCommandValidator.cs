@@ -10,9 +10,7 @@ public class CreateIngredientCommandValidator : AbstractValidator<CreateIngredie
     public CreateIngredientCommandValidator()
     {
         // Name validation
-        RuleFor(x => x.Name)
-            .NotEmpty().WithMessage("Ingredient name is required")
-            .MaximumLength(100).WithMessage("Ingredient name must not exceed 100 characters");
+        RuleFor(x => x.Name).MustBeIngredientName();
 
         // Unit validation
         RuleFor(x => x.Unit)

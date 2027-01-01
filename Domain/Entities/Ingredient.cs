@@ -12,6 +12,11 @@ public class Ingredient : BaseEntity
     /// </summary>
     public Guid? OwnerId { get; set; }
 
+    /// <summary>
+    /// Shared ingredients belong to everyone, so no user may change them
+    /// </summary>
+    public bool IsShared => OwnerId == null;
+
     // Navigation
     public ApplicationUser? Owner { get; set; }
     public ICollection<RecipeIngredient> RecipeIngredients { get; set; } = new List<RecipeIngredient>();
