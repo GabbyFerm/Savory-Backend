@@ -42,7 +42,7 @@ public class ApiIntegrationTests : IntegrationTestBase
 
         // Act - Access protected endpoint
         SetAuthorizationHeader(loginResponse.AccessToken);
-        var recipesResponse = await Client.GetAsync("/api/recipe");
+        var recipesResponse = await Client.GetAsync("/api/v1/recipes");
 
         // Assert - Can access protected endpoint
         recipesResponse.StatusCode.Should().Be(HttpStatusCode.OK);
@@ -56,12 +56,12 @@ public class ApiIntegrationTests : IntegrationTestBase
         SetAuthorizationHeader(authResponse.AccessToken);
 
         // Get categories to use valid category ID
-        var categoriesResponse = await Client.GetAsync("/api/category");
+        var categoriesResponse = await Client.GetAsync("/api/v1/categories");
         var categories = await categoriesResponse.Content.ReadFromJsonAsync<List<CategoryWithCountDto>>();
         var categoryId = categories!.First().Id;
 
         // Get ingredients to use valid ingredient ID
-        var ingredientsResponse = await Client.GetAsync("/api/ingredient");
+        var ingredientsResponse = await Client.GetAsync("/api/v1/ingredients");
         var ingredients = await ingredientsResponse.Content.ReadFromJsonAsync<List<IngredientDto>>();
         var ingredientId = ingredients!.First().Id;
 
@@ -81,7 +81,7 @@ public class ApiIntegrationTests : IntegrationTestBase
             }
         };
 
-        var createResponse = await Client.PostAsJsonAsync("/api/recipe", createRecipeRequest);
+        var createResponse = await Client.PostAsJsonAsync("/api/v1/recipes", createRecipeRequest);
 
         // Assert - Recipe created
         createResponse.StatusCode.Should().Be(HttpStatusCode.Created);
@@ -91,7 +91,7 @@ public class ApiIntegrationTests : IntegrationTestBase
         createdRecipe.Ingredients.Should().HaveCount(1);
 
         // Act - Get recipe by ID
-        var getResponse = await Client.GetAsync($"/api/recipe/{createdRecipe.Id}");
+        var getResponse = await Client.GetAsync($"/api/v1/recipes/{createdRecipe.Id}");
 
         // Assert - Recipe retrieved
         getResponse.StatusCode.Should().Be(HttpStatusCode.OK);
@@ -108,11 +108,11 @@ public class ApiIntegrationTests : IntegrationTestBase
         var userA = await RegisterUserAsync("usera", "usera@example.com", "UserA123");
         SetAuthorizationHeader(userA.AccessToken);
 
-        var categoriesResponse = await Client.GetAsync("/api/category");
+        var categoriesResponse = await Client.GetAsync("/api/v1/categories");
         var categories = await categoriesResponse.Content.ReadFromJsonAsync<List<CategoryWithCountDto>>();
         var categoryId = categories!.First().Id;
 
-        var ingredientsResponse = await Client.GetAsync("/api/ingredient");
+        var ingredientsResponse = await Client.GetAsync("/api/v1/ingredients");
         var ingredients = await ingredientsResponse.Content.ReadFromJsonAsync<List<IngredientDto>>();
         var ingredientId = ingredients!.First().Id;
 
@@ -131,14 +131,14 @@ public class ApiIntegrationTests : IntegrationTestBase
             }
         };
 
-        var createResponse = await Client.PostAsJsonAsync("/api/recipe", createRecipeRequest);
+        var createResponse = await Client.PostAsJsonAsync("/api/v1/recipes", createRecipeRequest);
         var userARecipe = await createResponse.Content.ReadFromJsonAsync<RecipeDto>();
 
         // Act - User B tries to access User A's recipe
         var userB = await RegisterUserAsync("userb", "userb@example.com", "UserB123");
         SetAuthorizationHeader(userB.AccessToken);
 
-        var getResponse = await Client.GetAsync($"/api/recipe/{userARecipe!.Id}");
+        var getResponse = await Client.GetAsync($"/api/v1/recipes/{userARecipe!.Id}");
 
         // Assert - User B cannot access User A's recipe
         getResponse.StatusCode.Should().Be(HttpStatusCode.NotFound);

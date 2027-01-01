@@ -1,4 +1,5 @@
-﻿using Application.Dashboard.Queries.GetDashboardStats;
+﻿using Api.Routing;
+using Application.Dashboard.Queries.GetDashboardStats;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -9,7 +10,7 @@ namespace Api.Controllers;
 /// Dashboard statistics endpoints
 /// </summary>
 [ApiController]
-[Route("api/[controller]")]
+[Route($"{ApiRoutes.V1}/dashboard")]
 [Authorize]
 public class DashboardController : ApiControllerBase
 {

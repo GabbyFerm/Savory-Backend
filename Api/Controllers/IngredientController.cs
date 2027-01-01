@@ -1,4 +1,5 @@
-﻿using Application.Ingredients.Commands.CreateIngredient;
+﻿using Api.Routing;
+using Application.Ingredients.Commands.CreateIngredient;
 using Application.Ingredients.Queries.GetIngredientById;
 using Application.Ingredients.Queries.GetIngredients;
 using MediatR;
@@ -11,7 +12,7 @@ namespace Api.Controllers;
 /// Ingredient management endpoints
 /// </summary>
 [ApiController]
-[Route("api/[controller]")]
+[Route($"{ApiRoutes.V1}/ingredients")]
 [Authorize]
 public class IngredientController : ApiControllerBase
 {

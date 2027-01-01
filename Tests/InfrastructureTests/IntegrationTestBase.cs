@@ -28,7 +28,7 @@ public class IntegrationTestBase : IClassFixture<CustomWebApplicationFactory>
             password
         };
 
-        var response = await Client.PostAsJsonAsync("/api/auth/register", registerRequest);
+        var response = await Client.PostAsJsonAsync("/api/v1/auth/register", registerRequest);
         response.EnsureSuccessStatusCode();
 
         var authResponse = await response.Content.ReadFromJsonAsync<AuthResponseDto>();
@@ -46,7 +46,7 @@ public class IntegrationTestBase : IClassFixture<CustomWebApplicationFactory>
             password
         };
 
-        var response = await Client.PostAsJsonAsync("/api/auth/login", loginRequest);
+        var response = await Client.PostAsJsonAsync("/api/v1/auth/login", loginRequest);
         response.EnsureSuccessStatusCode();
 
         var authResponse = await response.Content.ReadFromJsonAsync<AuthResponseDto>();

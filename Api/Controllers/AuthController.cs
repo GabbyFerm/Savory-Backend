@@ -1,4 +1,5 @@
-﻿using Application.Auth.Commands.Login;
+﻿using Api.Routing;
+using Application.Auth.Commands.Login;
 using Application.Auth.Commands.RefreshToken;
 using Application.Auth.Commands.Register;
 using Application.DTOs;
@@ -9,7 +10,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route($"{ApiRoutes.V1}/auth")]
 [AllowAnonymous]
 public class AuthController : ApiControllerBase
 {
