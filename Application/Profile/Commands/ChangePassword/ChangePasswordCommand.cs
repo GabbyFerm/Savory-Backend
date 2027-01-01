@@ -1,4 +1,5 @@
 ﻿using Application.Common.Models;
+using Application.DTOs;
 using MediatR;
 
 namespace Application.Profile.Commands.ChangePassword;
@@ -6,7 +7,7 @@ namespace Application.Profile.Commands.ChangePassword;
 /// <summary>
 /// Command to change user password
 /// </summary>
-public class ChangePasswordCommand : IRequest<OperationResult>
+public class ChangePasswordCommand : IRequest<OperationResult<AuthResponseDto>>
 {
     /// <summary>
     /// Current password

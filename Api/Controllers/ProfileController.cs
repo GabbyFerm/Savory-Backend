@@ -1,4 +1,5 @@
-﻿using Api.Routing;
+﻿using Api.RateLimiting;
+using Api.Routing;
 using Application.Profile.Commands.ChangePassword;
 using Application.Profile.Commands.UpdateProfile;
 using Application.Profile.Queries.GetProfile;
@@ -6,6 +7,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace Api.Controllers;
 
@@ -64,8 +66,9 @@ public class ProfileController : ApiControllerBase
     /// Changes current user's password
     /// </summary>
     /// <param name="command">Password change data</param>
-    /// <returns>Success or error message</returns>
+    /// <returns>New tokens, because the old refresh token stops working</returns>
     [HttpPut("password")]
+    [EnableRateLimiting(RateLimitPolicies.PasswordAttempts)]
     public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordCommand command)
     {
         var result = await _mediator.Send(command);
@@ -75,6 +78,6 @@ public class ProfileController : ApiControllerBase
             return ToProblem(result.ErrorType, result.ErrorMessage);
         }
 
-        return Ok(new { Message = "Password changed successfully" });
+        return Ok(result.Data);
     }
 }

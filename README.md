@@ -175,14 +175,22 @@ This project follows **Clean Architecture** with **CQRS** pattern:
 ```
 POST   /api/v1/auth/register          # Register new user
 POST   /api/v1/auth/login             # Login user
+POST   /api/v1/auth/refresh           # Get new tokens with the refresh token
+POST   /api/v1/auth/logout            # Log out, so the refresh token stops working
 ```
+
+Protection against bots and password guessing:
+
+- Five wrong passwords in a row lock the account for 5 minutes.
+- One IP address can send 300 requests a minute, try 10 passwords a minute and try to register 10 times an hour. Change the numbers under `RateLimiting` in the configuration (see `RateLimitSettings`).
+- Both answer with `429 Too Many Requests`.
 
 ### User Profile
 
 ```
 GET    /api/v1/profile                # Get current user profile
 PUT    /api/v1/profile                # Update profile (username, email, avatar)
-PUT    /api/v1/profile/password       # Change password
+PUT    /api/v1/profile/password       # Change password, returns new tokens
 ```
 
 ### Recipes

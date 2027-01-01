@@ -1,11 +1,14 @@
-﻿using Api.Routing;
+﻿using Api.RateLimiting;
+using Api.Routing;
 using Application.Auth.Commands.Login;
+using Application.Auth.Commands.Logout;
 using Application.Auth.Commands.RefreshToken;
 using Application.Auth.Commands.Register;
 using Application.DTOs;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace Api.Controllers;
 
@@ -25,6 +28,7 @@ public class AuthController : ApiControllerBase
     /// Register a new user
     /// </summary>
     [HttpPost("register")]
+    [EnableRateLimiting(RateLimitPolicies.Registration)]
     public async Task<IActionResult> Register([FromBody] RegisterCommand command)
     {
         var result = await _mediator.Send(command);
@@ -41,6 +45,7 @@ public class AuthController : ApiControllerBase
     /// Login with email and password
     /// </summary>
     [HttpPost("login")]
+    [EnableRateLimiting(RateLimitPolicies.PasswordAttempts)]
     public async Task<IActionResult> Login([FromBody] LoginCommand command)
     {
         var result = await _mediator.Send(command);
@@ -74,5 +79,16 @@ public class AuthController : ApiControllerBase
         }
 
         return Ok(result.Data);
+    }
+
+    /// <summary>
+    /// Log out, so the refresh token can't be used any more
+    /// </summary>
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout([FromBody] LogoutCommand command)
+    {
+        await _mediator.Send(command);
+
+        return NoContent();
     }
 }
