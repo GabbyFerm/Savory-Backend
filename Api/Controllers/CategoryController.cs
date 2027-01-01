@@ -1,4 +1,5 @@
-﻿using Application.Categories.Queries.GetCategories;
+﻿using Api.Routing;
+using Application.Categories.Queries.GetCategories;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -9,7 +10,7 @@ namespace Api.Controllers;
 /// Category management endpoints
 /// </summary>
 [ApiController]
-[Route("api/[controller]")]
+[Route($"{ApiRoutes.V1}/categories")]
 [Authorize]
 public class CategoryController : ApiControllerBase
 {

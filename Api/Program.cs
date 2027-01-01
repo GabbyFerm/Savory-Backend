@@ -1,5 +1,6 @@
 ﻿using Api.Configuration;
 using Api.ExceptionHandlers;
+using Api.Routing;
 using Application;
 using Infrastructure;
 using Serilog;
@@ -93,6 +94,10 @@ namespace Api
 
             // Standard middleware
             app.UseHttpsRedirection();
+
+            // Keeps the old addresses working. Must come before UseRouting, which picks the endpoint
+            app.UseOldRoutes();
+            app.UseRouting();
 
             // CORS - use appropriate policy based on environment
             var corsPolicy = app.Environment.IsDevelopment() ? "Development" : "Production";
