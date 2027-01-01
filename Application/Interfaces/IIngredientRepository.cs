@@ -8,9 +8,10 @@ namespace Application.Interfaces;
 public interface IIngredientRepository : IGenericRepository<Ingredient>
 {
     /// <summary>
-    /// Lists the ingredients the user may see, with an optional search on the name
+    /// Lists the ingredients the user may see in alphabetical order, with an optional search on the name.
+    /// With onlyOwn, the shared ingredients are left out
     /// </summary>
-    Task<List<Ingredient>> ListForUserAsync(Guid userId, string? searchTerm);
+    Task<List<Ingredient>> ListForUserAsync(Guid userId, string? searchTerm, bool onlyOwn = false);
 
     /// <summary>
     /// Gets one ingredient, or null if it does not exist or belongs to someone else
@@ -26,4 +27,9 @@ public interface IIngredientRepository : IGenericRepository<Ingredient>
     /// Checks that every ingredient exists and may be used by the user
     /// </summary>
     Task<bool> AreAllAvailableToUserAsync(IEnumerable<Guid> ingredientIds, Guid userId);
+
+    /// <summary>
+    /// Counts the recipes that use the ingredient
+    /// </summary>
+    Task<int> CountRecipesWithIngredientAsync(Guid ingredientId);
 }
