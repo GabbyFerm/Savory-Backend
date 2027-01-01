@@ -24,7 +24,11 @@ public static class RecipeMappings
         ImagePath = recipe.ImagePath,
         CategoryId = recipe.CategoryId,
         CategoryName = recipe.Category.Name,
-        Ingredients = recipe.RecipeIngredients.Select(recipeIngredient => recipeIngredient.ToDto()).ToList(),
+        // The database gives the rows back in any order, so they are sorted into the user's order here
+        Ingredients = recipe.RecipeIngredients
+            .OrderBy(recipeIngredient => recipeIngredient.Position)
+            .Select(recipeIngredient => recipeIngredient.ToDto())
+            .ToList(),
         CreatedAt = recipe.CreatedAt,
         UpdatedAt = recipe.UpdatedAt
     };
@@ -38,14 +42,20 @@ public static class RecipeMappings
     };
 
     /// <summary>
-    /// Turns an ingredient row from a request into what is saved with the recipe
+    /// Turns the ingredient rows from a request into what is saved with the recipe, and remembers their order
     /// </summary>
-    public static RecipeIngredient ToEntity(this RecipeIngredientCreateDto ingredientDto, Guid recipeId) => new()
+    public static IEnumerable<RecipeIngredient> ToEntities(
+        this IEnumerable<RecipeIngredientCreateDto> ingredientDtos, Guid recipeId) =>
+        ingredientDtos.Select((ingredientDto, position) => ingredientDto.ToEntity(recipeId, position));
+
+    private static RecipeIngredient ToEntity(
+        this RecipeIngredientCreateDto ingredientDto, Guid recipeId, int position) => new()
     {
         RecipeId = recipeId,
         IngredientId = ingredientDto.IngredientId,
         // "As needed" has no amount, so a number that was sent by mistake is not saved
         Quantity = IngredientUnits.HasNoQuantity(ingredientDto.Unit) ? 0 : ingredientDto.Quantity,
-        Unit = ingredientDto.Unit?.ToLowerInvariant()
+        Unit = ingredientDto.Unit?.ToLowerInvariant(),
+        Position = position
     };
 }

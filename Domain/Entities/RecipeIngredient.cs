@@ -11,6 +11,11 @@ public class RecipeIngredient
     /// </summary>
     public string? Unit { get; set; }
 
+    /// <summary>
+    /// The ingredient's place in the recipe's list. The first one is 0
+    /// </summary>
+    public int Position { get; set; }
+
     // Navigation
     public Recipe Recipe { get; set; } = null!;
     public Ingredient Ingredient { get; set; } = null!;
