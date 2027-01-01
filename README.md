@@ -72,7 +72,7 @@ This project follows **Clean Architecture** with **CQRS** pattern:
 ### Core Features
 
 - ✅ User registration and authentication with JWT tokens
-- ✅ User profile management (username, email, password, avatar color)
+- ✅ User profile management (username, email, password, avatar color, delete account)
 - ✅ Recipe CRUD operations (Create, Read, Update, Delete)
 - ✅ Ingredient management (Create, Rename, Delete, List, Search): a shared starter list, plus private ingredients that only their maker can see
 - ✅ Category listing (Read-only, seeded data)
@@ -193,6 +193,7 @@ Protection against bots and password guessing:
 GET    /api/v1/profile                # Get current user profile
 PUT    /api/v1/profile                # Update profile (username, email, avatar)
 PUT    /api/v1/profile/password       # Change password, returns new tokens
+POST   /api/v1/profile/deletion       # Delete the account and everything in it, needs the password
 ```
 
 ### Recipes

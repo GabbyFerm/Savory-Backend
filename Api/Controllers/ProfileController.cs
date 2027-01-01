@@ -1,6 +1,7 @@
 ﻿using Api.RateLimiting;
 using Api.Routing;
 using Application.Profile.Commands.ChangePassword;
+using Application.Profile.Commands.DeleteAccount;
 using Application.Profile.Commands.UpdateProfile;
 using Application.Profile.Queries.GetProfile;
 using MediatR;
@@ -79,5 +80,27 @@ public class ProfileController : ApiControllerBase
         }
 
         return Ok(result.Data);
+    }
+
+    /// <summary>
+    /// Deletes current user's account, recipes, images and own ingredients. This can't be undone
+    /// </summary>
+    /// <remarks>
+    /// POST and not DELETE, because the password is sent in the body and a DELETE request should not have one
+    /// </remarks>
+    /// <param name="command">The user's password</param>
+    /// <returns>No content</returns>
+    [HttpPost("deletion")]
+    [EnableRateLimiting(RateLimitPolicies.PasswordAttempts)]
+    public async Task<IActionResult> DeleteAccount([FromBody] DeleteAccountCommand command)
+    {
+        var result = await _mediator.Send(command);
+
+        if (!result.IsSuccess)
+        {
+            return ToProblem(result.ErrorType, result.ErrorMessage);
+        }
+
+        return NoContent();
     }
 }
