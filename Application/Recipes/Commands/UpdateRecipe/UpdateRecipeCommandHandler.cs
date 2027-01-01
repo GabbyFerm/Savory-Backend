@@ -13,12 +13,18 @@ namespace Application.Recipes.Commands.UpdateRecipe;
 public class UpdateRecipeCommandHandler : IRequestHandler<UpdateRecipeCommand, OperationResult<RecipeDto>>
 {
     private readonly IRecipeRepository _recipeRepository;
+    private readonly IIngredientRepository _ingredientRepository;
     private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
 
-    public UpdateRecipeCommandHandler(IRecipeRepository recipeRepository, IMapper mapper, ICurrentUserService currentUserService)
+    public UpdateRecipeCommandHandler(
+        IRecipeRepository recipeRepository,
+        IIngredientRepository ingredientRepository,
+        IMapper mapper,
+        ICurrentUserService currentUserService)
     {
         _recipeRepository = recipeRepository;
+        _ingredientRepository = ingredientRepository;
         _mapper = mapper;
         _currentUserService = currentUserService;
     }
@@ -37,6 +43,13 @@ public class UpdateRecipeCommandHandler : IRequestHandler<UpdateRecipeCommand, O
         if (recipe == null || recipe.UserId != userId.Value)
         {
             return OperationResult<RecipeDto>.Failure("Recipe not found", ErrorType.NotFound);
+        }
+
+        // All ingredients must exist, and be shared or the user's own
+        var ingredientIds = request.Ingredients.Select(ingredient => ingredient.IngredientId);
+        if (!await _ingredientRepository.AreAllAvailableToUserAsync(ingredientIds, userId.Value))
+        {
+            return OperationResult<RecipeDto>.Failure("One or more ingredients were not found", ErrorType.BadRequest);
         }
 
         // Update recipe properties
