@@ -5,6 +5,7 @@ using Infrastructure.Repositories;
 using Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -18,17 +19,20 @@ public static class DependencyInjection
     // HMAC SHA-256 needs a key of at least 256 bits
     private const int MinimumJwtKeyBytes = 32;
 
+    // The free Azure database sleeps when nobody uses it, and needs about a minute to wake up
+    private const int MinimumConnectTimeoutSeconds = 90;
+
     public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDbContext<ApplicationDbContext>(options =>
             options.UseSqlServer(
-                configuration.GetConnectionString("DefaultConnection"),
+                WaitForSleepingDatabase(configuration.GetConnectionString("DefaultConnection")),
                 sqlServer =>
                 {
                     sqlServer.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName);
 
-                    // The free Azure database sleeps when nobody uses it. The first request wakes it up,
-                    // so try again for a while instead of answering with an error right away.
+                    // Try again when the database answers that it is not ready yet.
+                    // A connection that times out is not tried again, see WaitForSleepingDatabase.
                     sqlServer.EnableRetryOnFailure();
                 }));
 
@@ -118,5 +122,24 @@ public static class DependencyInjection
         }
 
         return jwtKey;
+    }
+
+    /// <summary>
+    /// Gives each connection attempt enough time for the database to wake up.
+    /// </summary>
+    /// <remarks>
+    /// EF Core never retries a timeout, because a timed out command may still have been saved.
+    /// So one attempt must be able to wait for the whole wake-up.
+    /// </remarks>
+    private static string? WaitForSleepingDatabase(string? connectionString)
+    {
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            return connectionString;
+        }
+
+        var builder = new SqlConnectionStringBuilder(connectionString);
+        builder.ConnectTimeout = Math.Max(builder.ConnectTimeout, MinimumConnectTimeoutSeconds);
+        return builder.ConnectionString;
     }
 }
