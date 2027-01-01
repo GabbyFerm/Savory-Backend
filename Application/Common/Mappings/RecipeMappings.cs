@@ -50,12 +50,12 @@ public static class RecipeMappings
 
     private static RecipeIngredient ToEntity(
         this RecipeIngredientCreateDto ingredientDto, Guid recipeId, int position) => new()
-    {
-        RecipeId = recipeId,
-        IngredientId = ingredientDto.IngredientId,
-        // "As needed" has no amount, so a number that was sent by mistake is not saved
-        Quantity = IngredientUnits.HasNoQuantity(ingredientDto.Unit) ? 0 : ingredientDto.Quantity,
-        Unit = ingredientDto.Unit?.ToLowerInvariant(),
-        Position = position
-    };
+        {
+            RecipeId = recipeId,
+            IngredientId = ingredientDto.IngredientId,
+            // "As needed" has no amount, so a number that was sent by mistake is not saved
+            Quantity = IngredientUnits.HasNoQuantity(ingredientDto.Unit) ? 0 : ingredientDto.Quantity,
+            Unit = ingredientDto.Unit?.ToLowerInvariant(),
+            Position = position
+        };
 }
