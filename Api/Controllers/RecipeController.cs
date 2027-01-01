@@ -1,4 +1,5 @@
-﻿using Application.Common.Models;
+﻿using Api.Routing;
+using Application.Common.Models;
 using Application.Recipes.Commands.CreateRecipe;
 using Application.Recipes.Commands.DeleteRecipe;
 using Application.Recipes.Commands.RemoveRecipeImage;
@@ -17,7 +18,7 @@ namespace Api.Controllers;
 /// </summary>
 
 [ApiController]
-[Route("api/[controller]")]
+[Route($"{ApiRoutes.V1}/recipes")]
 [Authorize]
 public class RecipeController : ApiControllerBase
 {

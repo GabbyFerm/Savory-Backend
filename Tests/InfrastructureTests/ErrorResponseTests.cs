@@ -30,7 +30,7 @@ public class ErrorResponseTests : IntegrationTestBase
     {
         var user = await RegisterUniqueUserAsync();
 
-        var response = await Client.PostAsJsonAsync("/api/auth/login",
+        var response = await Client.PostAsJsonAsync("/api/v1/auth/login",
             new { email = user.User.Email, password = "WrongPassword1" });
 
         var problem = await ReadProblemAsync(response, HttpStatusCode.Unauthorized);
@@ -40,7 +40,7 @@ public class ErrorResponseTests : IntegrationTestBase
     [Fact]
     public async Task Refresh_WithInvalidToken_ShouldReturn401()
     {
-        var response = await Client.PostAsJsonAsync("/api/auth/refresh",
+        var response = await Client.PostAsJsonAsync("/api/v1/auth/refresh",
             new { accessToken = "not-a-token", refreshToken = "not-a-token" });
 
         await ReadProblemAsync(response, HttpStatusCode.Unauthorized);
@@ -49,7 +49,7 @@ public class ErrorResponseTests : IntegrationTestBase
     [Fact]
     public async Task ProtectedEndpoint_WithoutToken_ShouldReturn401()
     {
-        var response = await Client.GetAsync("/api/recipe");
+        var response = await Client.GetAsync("/api/v1/recipes");
 
         await ReadProblemAsync(response, HttpStatusCode.Unauthorized);
     }
@@ -59,7 +59,7 @@ public class ErrorResponseTests : IntegrationTestBase
     {
         var user = await RegisterUniqueUserAsync();
 
-        var response = await Client.PostAsJsonAsync("/api/auth/register",
+        var response = await Client.PostAsJsonAsync("/api/v1/auth/register",
             new { userName = CreateUniqueName(), email = user.User.Email, password = ValidPassword });
 
         await ReadProblemAsync(response, HttpStatusCode.Conflict);
@@ -70,7 +70,7 @@ public class ErrorResponseTests : IntegrationTestBase
     {
         var user = await RegisterUniqueUserAsync();
 
-        var response = await Client.PostAsJsonAsync("/api/auth/register",
+        var response = await Client.PostAsJsonAsync("/api/v1/auth/register",
             new { userName = user.User.UserName, email = $"{CreateUniqueName()}@example.com", password = ValidPassword });
 
         await ReadProblemAsync(response, HttpStatusCode.Conflict);
@@ -81,7 +81,7 @@ public class ErrorResponseTests : IntegrationTestBase
     {
         await LogInAsNewUserAsync();
 
-        var response = await Client.PutAsJsonAsync("/api/profile/password",
+        var response = await Client.PutAsJsonAsync("/api/v1/profile/password",
             new { currentPassword = ValidPassword, newPassword = "NewPass123", confirmPassword = "Different123" });
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
@@ -95,7 +95,7 @@ public class ErrorResponseTests : IntegrationTestBase
         await LogInAsNewUserAsync();
 
         // Not 401, because the user is logged in and the frontend would try to log in again
-        var response = await Client.PutAsJsonAsync("/api/profile/password",
+        var response = await Client.PutAsJsonAsync("/api/v1/profile/password",
             new { currentPassword = "WrongPassword1", newPassword = "NewPass123", confirmPassword = "NewPass123" });
 
         await ReadProblemAsync(response, HttpStatusCode.BadRequest);
@@ -104,18 +104,18 @@ public class ErrorResponseTests : IntegrationTestBase
     [Fact]
     public async Task Request_WithoutBody_ShouldReturn400()
     {
-        var response = await Client.PostAsync("/api/auth/login",
+        var response = await Client.PostAsync("/api/v1/auth/login",
             new StringContent("", new MediaTypeHeaderValue("application/json")));
 
         await ReadProblemAsync(response, HttpStatusCode.BadRequest);
     }
 
     [Theory]
-    [InlineData("GET", "/api/recipe/{0}")]
-    [InlineData("DELETE", "/api/recipe/{0}")]
-    [InlineData("DELETE", "/api/recipe/{0}/image")]
-    [InlineData("GET", "/api/ingredient/{0}")]
-    [InlineData("GET", "/api/no-such-endpoint/{0}")]
+    [InlineData("GET", "/api/v1/recipes/{0}")]
+    [InlineData("DELETE", "/api/v1/recipes/{0}")]
+    [InlineData("DELETE", "/api/v1/recipes/{0}/image")]
+    [InlineData("GET", "/api/v1/ingredients/{0}")]
+    [InlineData("GET", "/api/v1/no-such-endpoint/{0}")]
     public async Task Request_ForSomethingMissing_ShouldReturn404(string method, string path)
     {
         await LogInAsNewUserAsync();
@@ -141,7 +141,7 @@ public class ErrorResponseTests : IntegrationTestBase
         var user = await RegisterUniqueUserAsync();
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", user.AccessToken);
 
-        var response = await client.PostAsJsonAsync("/api/ingredient", new { name = "Salt", unit = "g" });
+        var response = await client.PostAsJsonAsync("/api/v1/ingredients", new { name = "Salt", unit = "g" });
 
         await ReadProblemAsync(response, HttpStatusCode.InternalServerError);
         (await response.Content.ReadAsStringAsync()).Should().NotContain(secretMessage);

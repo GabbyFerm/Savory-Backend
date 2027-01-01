@@ -173,27 +173,28 @@ This project follows **Clean Architecture** with **CQRS** pattern:
 ### Authentication
 
 ```
-POST   /api/auth/register          # Register new user
-POST   /api/auth/login             # Login user
+POST   /api/v1/auth/register          # Register new user
+POST   /api/v1/auth/login             # Login user
 ```
 
 ### User Profile
 
 ```
-GET    /api/profile                # Get current user profile
-PUT    /api/profile                # Update profile (username, email, avatar)
-PUT    /api/profile/password       # Change password
+GET    /api/v1/profile                # Get current user profile
+PUT    /api/v1/profile                # Update profile (username, email, avatar)
+PUT    /api/v1/profile/password       # Change password
 ```
 
 ### Recipes
 
 ```
-GET    /api/recipe                 # Get all user's recipes (with filters/sorting)
-GET    /api/recipe/{id}            # Get single recipe with ingredients
-POST   /api/recipe                 # Create new recipe
-PUT    /api/recipe/{id}            # Update recipe
-DELETE /api/recipe/{id}            # Delete recipe
-POST   /api/recipe/{id}/image      # Upload recipe image
+GET    /api/v1/recipes                 # Get all user's recipes (with filters/sorting)
+GET    /api/v1/recipes/{id}            # Get single recipe with ingredients
+POST   /api/v1/recipes                 # Create new recipe
+PUT    /api/v1/recipes/{id}            # Update recipe
+DELETE /api/v1/recipes/{id}            # Delete recipe
+POST   /api/v1/recipes/{id}/image      # Upload recipe image
+DELETE /api/v1/recipes/{id}/image      # Remove recipe image
 ```
 
 **Query Parameters:**
@@ -207,9 +208,9 @@ POST   /api/recipe/{id}/image      # Upload recipe image
 ### Ingredients
 
 ```
-GET    /api/ingredient             # Get all ingredients
-GET    /api/ingredient/{id}        # Get single ingredient
-POST   /api/ingredient             # Create ingredient
+GET    /api/v1/ingredients             # Get all ingredients
+GET    /api/v1/ingredients/{id}        # Get single ingredient
+POST   /api/v1/ingredients             # Create ingredient
 ```
 
 **Query Parameters:**
@@ -219,13 +220,13 @@ POST   /api/ingredient             # Create ingredient
 ### Categories
 
 ```
-GET    /api/category               # Get all categories with recipe counts
+GET    /api/v1/categories               # Get all categories with recipe counts
 ```
 
 ### Dashboard (VG Requirement)
 
 ```
-GET    /api/dashboard/stats        # Get user statistics
+GET    /api/v1/dashboard/stats        # Get user statistics
 ```
 
 **Response includes:**

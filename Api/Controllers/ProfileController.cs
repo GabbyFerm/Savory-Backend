@@ -1,4 +1,5 @@
-﻿using Application.Profile.Commands.ChangePassword;
+﻿using Api.Routing;
+using Application.Profile.Commands.ChangePassword;
 using Application.Profile.Commands.UpdateProfile;
 using Application.Profile.Queries.GetProfile;
 using MediatR;
@@ -12,7 +13,7 @@ namespace Api.Controllers;
 /// User profile management endpoints
 /// </summary>
 [ApiController]
-[Route("api/[controller]")]
+[Route($"{ApiRoutes.V1}/profile")]
 [Authorize]
 public class ProfileController : ApiControllerBase
 {
