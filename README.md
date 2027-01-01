@@ -156,6 +156,7 @@ This project follows **Clean Architecture** with **CQRS** pattern:
 - IngredientId (Guid, PK, FK → Ingredient)
 - Quantity (decimal)
 - Unit (string, max 20, nullable) - the unit in this recipe, empty for the ingredient's usual unit
+- Position (int) - the ingredient's place in the recipe's list, the first one is 0
 
 **Category**
 

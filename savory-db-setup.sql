@@ -388,3 +388,24 @@ END;
 COMMIT;
 GO
 
+BEGIN TRANSACTION;
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20270101153106_AddRecipeIngredientPosition'
+)
+BEGIN
+    ALTER TABLE [RecipeIngredients] ADD [Position] int NOT NULL DEFAULT 0;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20270101153106_AddRecipeIngredientPosition'
+)
+BEGIN
+    INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+    VALUES (N'20270101153106_AddRecipeIngredientPosition', N'10.0.16');
+END;
+
+COMMIT;
+GO
+

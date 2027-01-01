@@ -41,6 +41,11 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
             .Property(ri => ri.Unit)
             .HasMaxLength(20);
 
+        // Without a value the database saves 0, so the version of the API before this column still works
+        modelBuilder.Entity<RecipeIngredient>()
+            .Property(ri => ri.Position)
+            .HasDefaultValue(0);
+
         // Configure Recipe -> User relationship
         modelBuilder.Entity<Recipe>()
             .HasOne(r => r.User)
