@@ -1,6 +1,6 @@
 ﻿using Api.Configuration;
 using Api.ExceptionHandlers;
-using Api.Routing;
+using Api.RateLimiting;
 using Application;
 using Infrastructure;
 using Serilog;
@@ -66,6 +66,7 @@ namespace Api
             services.AddEndpointsApiExplorer();
             services.AddSwaggerConfiguration();
             services.AddCorsConfiguration();
+            services.AddRateLimitConfiguration(configuration);
 
             // Application Layer - MediatR, FluentValidation, Behaviours
             services.AddApplicationServices();
@@ -102,6 +103,10 @@ namespace Api
             // Serve static files (images)
             app.UseStaticFiles();
 
+            // Rate limiting. Comes after CORS, so the frontend can read the error, and after the images,
+            // so they aren't counted
+            app.UseRateLimiter();
+
             // Authentication & Authorization 
             app.UseAuthentication();
             app.UseAuthorization();
@@ -116,7 +121,8 @@ namespace Api
                 timestamp = DateTime.UtcNow,
                 environment = app.Environment.EnvironmentName
             }))
-                .ExcludeFromDescription();
+                .ExcludeFromDescription()
+                .DisableRateLimiting();
         }
     }
 }

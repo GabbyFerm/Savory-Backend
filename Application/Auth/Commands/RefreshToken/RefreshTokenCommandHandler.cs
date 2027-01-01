@@ -1,7 +1,6 @@
 ﻿using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
-using AutoMapper;
 using Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
@@ -13,16 +12,16 @@ public class RefreshTokenCommandHandler
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly IJwtService _jwtService;
-    private readonly IMapper _mapper;
+    private readonly IAuthSessionService _authSessionService;
 
     public RefreshTokenCommandHandler(
         UserManager<ApplicationUser> userManager,
         IJwtService jwtService,
-        IMapper mapper)
+        IAuthSessionService authSessionService)
     {
         _userManager = userManager;
         _jwtService = jwtService;
-        _mapper = mapper;
+        _authSessionService = authSessionService;
     }
 
     public async Task<OperationResult<AuthResponseDto>> Handle(
@@ -48,8 +47,8 @@ public class RefreshTokenCommandHandler
             return OperationResult<AuthResponseDto>.Failure("User not found", ErrorType.Unauthorized);
         }
 
-        // Validate refresh token
-        if (user.RefreshToken != request.RefreshToken)
+        // Validate refresh token. The user has none after logging out
+        if (string.IsNullOrEmpty(user.RefreshToken) || user.RefreshToken != request.RefreshToken)
         {
             return OperationResult<AuthResponseDto>.Failure("Invalid refresh token", ErrorType.Unauthorized);
         }
@@ -59,24 +58,7 @@ public class RefreshTokenCommandHandler
             return OperationResult<AuthResponseDto>.Failure("Refresh token has expired", ErrorType.Unauthorized);
         }
 
-        // Generate new tokens
-        var newAccessToken = _jwtService.GenerateToken(user);
-        var newRefreshToken = _jwtService.GenerateRefreshToken();
-
-        // Update refresh token in database
-        user.RefreshToken = newRefreshToken;
-        user.RefreshTokenExpiryTime = DateTime.UtcNow.AddDays(7);
-        await _userManager.UpdateAsync(user);
-
-        var userDto = _mapper.Map<UserProfileDto>(user);
-
-        var authResponse = new AuthResponseDto
-        {
-            AccessToken = newAccessToken,
-            RefreshToken = newRefreshToken,
-            User = userDto
-        };
-
-        return OperationResult<AuthResponseDto>.Success(authResponse);
+        // Replaces the used refresh token with a new one
+        return OperationResult<AuthResponseDto>.Success(await _authSessionService.StartAsync(user));
     }
 }

@@ -2,7 +2,6 @@
 using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
-using AutoMapper;
 using Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
@@ -12,16 +11,14 @@ namespace Application.Auth.Commands.Register;
 public class RegisterCommandHandler : IRequestHandler<RegisterCommand, OperationResult<AuthResponseDto>>
 {
     private readonly UserManager<ApplicationUser> _userManager;
-    private readonly IJwtService _jwtService;
-    private readonly IMapper _mapper;
+    private readonly IAuthSessionService _authSessionService;
 
-    public RegisterCommandHandler(UserManager<ApplicationUser> userManager, IJwtService jwtService, IMapper mapper)
+    public RegisterCommandHandler(UserManager<ApplicationUser> userManager, IAuthSessionService authSessionService)
     {
         _userManager = userManager;
-        _jwtService = jwtService;
-        _mapper = mapper;
-
+        _authSessionService = authSessionService;
     }
+
     public async Task<OperationResult<AuthResponseDto>> Handle(RegisterCommand request, CancellationToken cancellationToken)
     {
         // Check if user already exists
@@ -48,25 +45,8 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Operation
             return OperationResult<AuthResponseDto>.Failure($"Registration failed: {errors}", result.GetErrorType());
         }
 
-        // Generate tokens
-        var accessToken = _jwtService.GenerateToken(newUser);
-        var refreshToken = _jwtService.GenerateRefreshToken();
-
-        // Save refresh token
-        newUser.RefreshToken = refreshToken;
-        newUser.RefreshTokenExpiryTime = DateTime.UtcNow.AddDays(7);
-        await _userManager.UpdateAsync(newUser);
-
-        var userDto = _mapper.Map<UserProfileDto>(newUser);
-
-        var authResponse = new AuthResponseDto
-        {
-            AccessToken = accessToken,
-            RefreshToken = refreshToken,
-            User = userDto
-        };
-
-        return OperationResult<AuthResponseDto>.Success(authResponse);
+        // The new user is logged in right away
+        return OperationResult<AuthResponseDto>.Success(await _authSessionService.StartAsync(newUser));
     }
 
     private static string GenerateRandomColor()

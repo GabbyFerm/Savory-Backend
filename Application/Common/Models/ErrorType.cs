@@ -15,5 +15,8 @@ public enum ErrorType
     NotFound,
 
     /// <summary>Something with the same value already exists (409)</summary>
-    Conflict
+    Conflict,
+
+    /// <summary>The user has tried too many times and must wait (429)</summary>
+    TooManyRequests
 }
