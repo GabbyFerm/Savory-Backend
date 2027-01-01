@@ -37,6 +37,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
             .Property(ri => ri.Quantity)
             .HasColumnType("decimal(18,2)");
 
+        modelBuilder.Entity<RecipeIngredient>()
+            .Property(ri => ri.Unit)
+            .HasMaxLength(20);
+
         // Configure Recipe -> User relationship
         modelBuilder.Entity<Recipe>()
             .HasOne(r => r.User)

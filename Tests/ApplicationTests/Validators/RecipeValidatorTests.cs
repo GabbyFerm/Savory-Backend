@@ -1,6 +1,7 @@
 using Application.DTOs;
 using Application.Recipes.Commands.CreateRecipe;
 using Application.Recipes.Commands.UpdateRecipe;
+using FluentAssertions;
 using FluentValidation.TestHelper;
 
 namespace Tests.ApplicationTests.Validators;
@@ -38,6 +39,25 @@ public class RecipeValidatorTests
         var result = new UpdateRecipeCommandValidator().TestValidate(command);
 
         result.ShouldNotHaveValidationErrorFor(x => x.CookTime);
+    }
+
+    [Theory]
+    [InlineData(null, true)] // The ingredient's usual unit
+    [InlineData("as needed", true)]
+    [InlineData("Tsp", true)]
+    [InlineData("", false)]
+    [InlineData("buckets", false)]
+    public void CreateAndUpdate_ShouldOnlyAcceptKnownUnits(string? unit, bool isValid)
+    {
+        List<RecipeIngredientCreateDto> ingredients = [new() { IngredientId = Guid.NewGuid(), Unit = unit }];
+
+        var createResult = new CreateRecipeCommandValidator()
+            .TestValidate(new CreateRecipeCommand { Ingredients = ingredients });
+        var updateResult = new UpdateRecipeCommandValidator()
+            .TestValidate(new UpdateRecipeCommand { Ingredients = ingredients });
+
+        createResult.Errors.Any(e => e.PropertyName.EndsWith("Unit")).Should().Be(!isValid);
+        updateResult.Errors.Any(e => e.PropertyName.EndsWith("Unit")).Should().Be(!isValid);
     }
 
     private static List<RecipeIngredientCreateDto> SameIngredientTwice()

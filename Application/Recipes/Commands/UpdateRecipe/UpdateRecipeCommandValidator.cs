@@ -1,5 +1,5 @@
-﻿using FluentValidation;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Model;
+﻿using Application.Ingredients;
+using FluentValidation;
 
 namespace Application.Recipes.Commands.UpdateRecipe;
 
@@ -57,6 +57,11 @@ public class UpdateRecipeCommandValidator : AbstractValidator<UpdateRecipeComman
             // Allow zero quantity for "to taste" ingredients
             ingredient.RuleFor(x => x.Quantity)
                 .GreaterThanOrEqualTo(0).WithMessage("Quantity cannot be negative");
+
+            // No unit at all is fine, then the ingredient's usual unit is used
+            ingredient.RuleFor(x => x.Unit)
+                .Must(unit => unit == null || IngredientUnits.IsValid(unit))
+                .WithMessage(IngredientUnits.ErrorMessage);
         });
     }
 }

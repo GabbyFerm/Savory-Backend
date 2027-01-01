@@ -6,6 +6,11 @@ public class RecipeIngredient
     public Guid IngredientId { get; set; }
     public decimal Quantity { get; set; }
 
+    /// <summary>
+    /// The unit in this recipe, such as "tsp" or "as needed". Empty means the ingredient's usual unit.
+    /// </summary>
+    public string? Unit { get; set; }
+
     // Navigation
     public Recipe Recipe { get; set; } = null!;
     public Ingredient Ingredient { get; set; } = null!;
