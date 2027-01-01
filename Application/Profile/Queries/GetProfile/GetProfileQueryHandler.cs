@@ -1,7 +1,7 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Mappings;
+using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
-using AutoMapper;
 using Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
@@ -12,13 +12,11 @@ public class GetProfileQueryHandler : IRequestHandler<GetProfileQuery, Operation
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly ICurrentUserService _currentUserService;
-    private readonly IMapper _mapper;
 
-    public GetProfileQueryHandler(UserManager<ApplicationUser> userManager, ICurrentUserService currentUserService, IMapper mapper)
+    public GetProfileQueryHandler(UserManager<ApplicationUser> userManager, ICurrentUserService currentUserService)
     {
         _userManager = userManager;
         _currentUserService = currentUserService;
-        _mapper = mapper;
     }
 
     public async Task<OperationResult<UserProfileDto>> Handle(GetProfileQuery request, CancellationToken cancellationToken)
@@ -38,7 +36,7 @@ public class GetProfileQueryHandler : IRequestHandler<GetProfileQuery, Operation
         }
 
         // Map to DTO
-        var userDto = _mapper.Map<UserProfileDto>(user);
+        var userDto = user.ToDto();
 
         return OperationResult<UserProfileDto>.Success(userDto);
     }

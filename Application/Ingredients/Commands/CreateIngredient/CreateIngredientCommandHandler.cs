@@ -1,7 +1,7 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Mappings;
+using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
-using AutoMapper;
 using Domain.Entities;
 using MediatR;
 
@@ -13,16 +13,13 @@ namespace Application.Ingredients.Commands.CreateIngredient;
 public class CreateIngredientCommandHandler : IRequestHandler<CreateIngredientCommand, OperationResult<IngredientDto>>
 {
     private readonly IIngredientRepository _ingredientRepository;
-    private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
 
     public CreateIngredientCommandHandler(
         IIngredientRepository ingredientRepository,
-        IMapper mapper,
         ICurrentUserService currentUserService)
     {
         _ingredientRepository = ingredientRepository;
-        _mapper = mapper;
         _currentUserService = currentUserService;
     }
 
@@ -55,7 +52,7 @@ public class CreateIngredientCommandHandler : IRequestHandler<CreateIngredientCo
         await _ingredientRepository.AddAsync(ingredient);
         await _ingredientRepository.SaveChangesAsync();
 
-        var ingredientDto = _mapper.Map<IngredientDto>(ingredient);
+        var ingredientDto = ingredient.ToDto();
 
         return OperationResult<IngredientDto>.Success(ingredientDto);
     }

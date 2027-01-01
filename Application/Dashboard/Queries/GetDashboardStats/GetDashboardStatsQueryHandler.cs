@@ -1,7 +1,7 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Mappings;
+using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
-using AutoMapper;
 using MediatR;
 
 namespace Application.Dashboard.Queries.GetDashboardStats;
@@ -13,14 +13,12 @@ public class GetDashboardStatsQueryHandler : IRequestHandler<GetDashboardStatsQu
 {
     private readonly IRecipeRepository _recipeRepository;
     private readonly ICategoryRepository _categoryRepository;
-    private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
 
-    public GetDashboardStatsQueryHandler(IRecipeRepository recipeRepository, ICategoryRepository categoryRepository, IMapper mapper, ICurrentUserService currentUserService)
+    public GetDashboardStatsQueryHandler(IRecipeRepository recipeRepository, ICategoryRepository categoryRepository, ICurrentUserService currentUserService)
     {
         _recipeRepository = recipeRepository;
         _categoryRepository = categoryRepository;
-        _mapper = mapper;
         _currentUserService = currentUserService;
     }
 
@@ -59,7 +57,7 @@ public class GetDashboardStatsQueryHandler : IRequestHandler<GetDashboardStatsQu
             RecipesByCategory = recipesByCategoryName,
             AverageCookTime = Math.Round(avgCookTime, 1),
             AverageTotalTime = Math.Round(avgTotalTime, 1),
-            RecentRecipes = _mapper.Map<List<RecipeDto>>(recentRecipes)
+            RecentRecipes = recentRecipes.Select(recipe => recipe.ToDto()).ToList()
         };
 
         return OperationResult<DashboardStatsDto>.Success(stats);

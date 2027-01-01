@@ -1,7 +1,7 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Mappings;
+using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
-using AutoMapper;
 using MediatR;
 
 namespace Application.Recipes.Queries.GetRecipeById;
@@ -12,13 +12,11 @@ namespace Application.Recipes.Queries.GetRecipeById;
 public class GetRecipeByIdQueryHandler : IRequestHandler<GetRecipeByIdQuery, OperationResult<RecipeDto>>
 {
     private readonly IRecipeRepository _recipeRepository;
-    private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
 
-    public GetRecipeByIdQueryHandler(IRecipeRepository recipeRepository, IMapper mapper, ICurrentUserService currentUserService)
+    public GetRecipeByIdQueryHandler(IRecipeRepository recipeRepository, ICurrentUserService currentUserService)
     {
         _recipeRepository = recipeRepository;
-        _mapper = mapper;
         _currentUserService = currentUserService;
     }
 
@@ -41,7 +39,7 @@ public class GetRecipeByIdQueryHandler : IRequestHandler<GetRecipeByIdQuery, Ope
         }
 
         // Map to DTO
-        var recipeDto = _mapper.Map<RecipeDto>(recipe);
+        var recipeDto = recipe.ToDto();
 
         // Return success with data
         return OperationResult<RecipeDto>.Success(recipeDto);
