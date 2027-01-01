@@ -13,16 +13,28 @@ public class GetIngredientByIdQueryHandler : IRequestHandler<GetIngredientByIdQu
 {
     private readonly IIngredientRepository _ingredientRepository;
     private readonly IMapper _mapper;
+    private readonly ICurrentUserService _currentUserService;
 
-    public GetIngredientByIdQueryHandler(IIngredientRepository ingredientRepository, IMapper mapper)
+    public GetIngredientByIdQueryHandler(
+        IIngredientRepository ingredientRepository,
+        IMapper mapper,
+        ICurrentUserService currentUserService)
     {
         _ingredientRepository = ingredientRepository;
         _mapper = mapper;
+        _currentUserService = currentUserService;
     }
 
     public async Task<OperationResult<IngredientDto>> Handle(GetIngredientByIdQuery request, CancellationToken cancellationToken)
     {
-        var ingredient = await _ingredientRepository.GetByIdAsync(request.Id);
+        var userId = _currentUserService.GetUserId();
+        if (userId == null)
+        {
+            return OperationResult<IngredientDto>.Failure("User not authenticated", ErrorType.Unauthorized);
+        }
+
+        // Someone else's ingredient gives the same answer as one that does not exist
+        var ingredient = await _ingredientRepository.GetByIdForUserAsync(request.Id, userId.Value);
 
         if (ingredient == null)
         {

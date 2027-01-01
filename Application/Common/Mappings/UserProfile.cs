@@ -32,6 +32,7 @@ public class UserProfile : AutoMapper.Profile
             .ForMember(dest => dest.RefreshToken, opt => opt.Ignore())  // ← ADD THIS
             .ForMember(dest => dest.RefreshTokenExpiryTime, opt => opt.Ignore())  // ← ADD THIS
             .ForMember(dest => dest.Recipes, opt => opt.Ignore())
+            .ForMember(dest => dest.Ingredients, opt => opt.Ignore())
             .ForAllMembers(opts => opts.Condition((src, dest, srcMember) => srcMember != null));
     }
 }

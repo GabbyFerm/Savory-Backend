@@ -131,7 +131,7 @@ public class ErrorResponseTests : IntegrationTestBase
     {
         const string secretMessage = "Secret database details";
         var brokenRepository = new Mock<IIngredientRepository>();
-        brokenRepository.Setup(repository => repository.GetByNameAsync(It.IsAny<string>()))
+        brokenRepository.Setup(repository => repository.GetByNameForUserAsync(It.IsAny<string>(), It.IsAny<Guid>()))
             .ThrowsAsync(new Exception(secretMessage));
 
         // The same API, but with a repository that always fails

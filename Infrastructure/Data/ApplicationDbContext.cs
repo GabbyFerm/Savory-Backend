@@ -44,6 +44,15 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
             .HasForeignKey(r => r.UserId)
             .OnDelete(DeleteBehavior.Cascade);  // Delete recipes when user is deleted
 
+        // Configure Ingredient -> User relationship. OwnerId is empty for shared ingredients.
+        // SQL Server does not allow Cascade here, because recipes already cascade from the user.
+        // A future "delete account" feature must delete the user's ingredients itself.
+        modelBuilder.Entity<Ingredient>()
+            .HasOne(i => i.Owner)
+            .WithMany(u => u.Ingredients)
+            .HasForeignKey(i => i.OwnerId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         // Configure Recipe -> Category relationship
         modelBuilder.Entity<Recipe>()
             .HasOne(r => r.Category)

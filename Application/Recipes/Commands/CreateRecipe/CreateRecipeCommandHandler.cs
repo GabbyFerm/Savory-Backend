@@ -13,12 +13,18 @@ namespace Application.Recipes.Commands.CreateRecipe;
 public class CreateRecipeCommandHandler : IRequestHandler<CreateRecipeCommand, OperationResult<RecipeDto>>
 {
     private readonly IRecipeRepository _recipeRepository;
+    private readonly IIngredientRepository _ingredientRepository;
     private readonly IMapper _mapper;
     private readonly ICurrentUserService _currentUserService;
 
-    public CreateRecipeCommandHandler(IRecipeRepository recipeRepository, IMapper mapper, ICurrentUserService currentUserService)
+    public CreateRecipeCommandHandler(
+        IRecipeRepository recipeRepository,
+        IIngredientRepository ingredientRepository,
+        IMapper mapper,
+        ICurrentUserService currentUserService)
     {
         _recipeRepository = recipeRepository;
+        _ingredientRepository = ingredientRepository;
         _mapper = mapper;
         _currentUserService = currentUserService;
     }
@@ -30,6 +36,13 @@ public class CreateRecipeCommandHandler : IRequestHandler<CreateRecipeCommand, O
         if (userId == null)
         {
             return OperationResult<RecipeDto>.Failure("User not authenticated", ErrorType.Unauthorized);
+        }
+
+        // All ingredients must exist, and be shared or the user's own
+        var ingredientIds = request.Ingredients.Select(ingredient => ingredient.IngredientId);
+        if (!await _ingredientRepository.AreAllAvailableToUserAsync(ingredientIds, userId.Value))
+        {
+            return OperationResult<RecipeDto>.Failure("One or more ingredients were not found", ErrorType.BadRequest);
         }
 
         // Create recipe entity

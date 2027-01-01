@@ -10,6 +10,7 @@ namespace Tests.ApplicationTests.Commands;
 public class CreateRecipeCommandHandlerTests
 {
     private readonly Mock<IRecipeRepository> _mockRecipeRepository;
+    private readonly Mock<IIngredientRepository> _mockIngredientRepository;
     private readonly Mock<IMapper> _mockMapper;
     private readonly Mock<ICurrentUserService> _mockCurrentUserService;
     private readonly CreateRecipeCommandHandler _handler;
@@ -17,11 +18,13 @@ public class CreateRecipeCommandHandlerTests
     public CreateRecipeCommandHandlerTests()
     {
         _mockRecipeRepository = new Mock<IRecipeRepository>();
+        _mockIngredientRepository = new Mock<IIngredientRepository>();
         _mockMapper = new Mock<IMapper>();
         _mockCurrentUserService = new Mock<ICurrentUserService>();
 
         _handler = new CreateRecipeCommandHandler(
             _mockRecipeRepository.Object,
+            _mockIngredientRepository.Object,
             _mockMapper.Object,
             _mockCurrentUserService.Object);
     }
@@ -34,6 +37,9 @@ public class CreateRecipeCommandHandlerTests
         var recipeId = Guid.NewGuid();
 
         _mockCurrentUserService.Setup(x => x.GetUserId()).Returns(userId);
+        _mockIngredientRepository
+            .Setup(x => x.AreAllAvailableToUserAsync(It.IsAny<IEnumerable<Guid>>(), userId))
+            .ReturnsAsync(true);
 
         var command = new CreateRecipeCommand
         {
