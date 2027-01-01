@@ -24,7 +24,7 @@ public class IngredientController : ApiControllerBase
     }
 
     /// <summary>
-    /// Gets all available ingredients with optional search
+    /// Gets the shared ingredients and the user's own, with optional search
     /// </summary>
     /// <param name="searchTerm">Optional search term to filter by name</param>
     /// <returns>List of ingredients</returns>
@@ -66,7 +66,7 @@ public class IngredientController : ApiControllerBase
     }
 
     /// <summary>
-    /// Creates a new ingredient
+    /// Creates a new private ingredient that only the user can see
     /// </summary>
     /// <param name="command">Ingredient creation data</param>
     /// <returns>Created ingredient</returns>

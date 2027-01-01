@@ -18,6 +18,8 @@ public class IngredientProfile : AutoMapper.Profile
             .ForMember(dest => dest.Id, opt => opt.Ignore())
             .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
             .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore())
+            .ForMember(dest => dest.OwnerId, opt => opt.Ignore())
+            .ForMember(dest => dest.Owner, opt => opt.Ignore())
             .ForMember(dest => dest.RecipeIngredients, opt => opt.Ignore());
     }
 }

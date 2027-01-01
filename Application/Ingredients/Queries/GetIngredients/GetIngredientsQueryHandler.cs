@@ -7,30 +7,34 @@ using MediatR;
 namespace Application.Ingredients.Queries.GetIngredients;
 
 /// <summary>
-/// Handler for getting all ingredients with optional search
+/// Handler for getting the shared ingredients and the user's own, with optional search
 /// </summary>
 public class GetIngredientsQueryHandler : IRequestHandler<GetIngredientsQuery, OperationResult<List<IngredientDto>>>
 {
     private readonly IIngredientRepository _ingredientRepository;
     private readonly IMapper _mapper;
+    private readonly ICurrentUserService _currentUserService;
 
-    public GetIngredientsQueryHandler(IIngredientRepository ingredientRepository, IMapper mapper)
+    public GetIngredientsQueryHandler(
+        IIngredientRepository ingredientRepository,
+        IMapper mapper,
+        ICurrentUserService currentUserService)
     {
         _ingredientRepository = ingredientRepository;
         _mapper = mapper;
+        _currentUserService = currentUserService;
     }
 
     public async Task<OperationResult<List<IngredientDto>>> Handle(GetIngredientsQuery request, CancellationToken cancellationToken)
     {
-        // Get all ingredients
-        var ingredients = await _ingredientRepository.ListAsync();
-
-        // Filter by search term if provided
-        if (!string.IsNullOrWhiteSpace(request.SearchTerm))
+        var userId = _currentUserService.GetUserId();
+        if (userId == null)
         {
-            var lowerSearchTerm = request.SearchTerm.ToLower();
-            ingredients = ingredients.Where(i => i.Name.ToLower().Contains(lowerSearchTerm)).ToList();
+            return OperationResult<List<IngredientDto>>.Failure("User not authenticated", ErrorType.Unauthorized);
         }
+
+        // Shared ingredients plus the user's own
+        var ingredients = await _ingredientRepository.ListForUserAsync(userId.Value, request.SearchTerm);
 
         var ingredientDtos = _mapper.Map<List<IngredientDto>>(ingredients);
 

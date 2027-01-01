@@ -5,7 +5,7 @@ using MediatR;
 namespace Application.Ingredients.Queries.GetIngredients;
 
 /// <summary>
-/// Query to get all ingredients with optional search
+/// Query to get the shared ingredients and the user's own, with optional search
 /// </summary>
 public class GetIngredientsQuery : IRequest<OperationResult<List<IngredientDto>>>
 {
