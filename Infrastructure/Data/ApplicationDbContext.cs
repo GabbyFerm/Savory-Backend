@@ -46,7 +46,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
 
         // Configure Ingredient -> User relationship. OwnerId is empty for shared ingredients.
         // SQL Server does not allow Cascade here, because recipes already cascade from the user.
-        // A future "delete account" feature must delete the user's ingredients itself.
+        // AccountRepository deletes the user's ingredients together with the account.
         modelBuilder.Entity<Ingredient>()
             .HasOne(i => i.Owner)
             .WithMany(u => u.Ingredients)
