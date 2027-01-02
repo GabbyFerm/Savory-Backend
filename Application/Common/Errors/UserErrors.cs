@@ -54,7 +54,7 @@ public static class UserErrors
         new("user.userNameTooLong", "Username must not exceed 50 characters");
 
     public static readonly AppError UserNameInvalid =
-        new("user.userNameInvalid", "Username can only contain the letters a-z, digits and the characters - . _ @ +");
+        new("user.userNameInvalid", "Username can only contain the letters a-z, å, ä and ö, digits and the characters - . _ @ +");
 
     public static readonly AppError UserNameTaken =
         new("user.userNameTaken", "Username is already taken", ErrorType.Conflict);
