@@ -38,6 +38,7 @@ public class RecipeController : ApiControllerBase
     /// <param name="sortBy">Sort field (title, categoryname, createddate, cooktime)</param>
     /// <param name="sortOrder">Sort order (asc, desc)</param>
     /// <param name="ingredientName">Search by ingredient name</param>
+    /// <param name="translatedIngredientNames">Exact names of ingredients that match the search in the user's language</param>
     /// <param name="pageNumber">Page number (default: 1)</param>
     /// <param name="pageSize">Page size (default: 10, max: 100)</param>
     /// <returns>Paginated list of recipes</returns>
@@ -48,6 +49,7 @@ public class RecipeController : ApiControllerBase
         [FromQuery] string? sortBy,
         [FromQuery] string? sortOrder,
         [FromQuery] string? ingredientName,
+        [FromQuery] string[]? translatedIngredientNames,
         [FromQuery] int pageNumber = 1,
         [FromQuery] int pageSize = 10)
     {
@@ -58,6 +60,7 @@ public class RecipeController : ApiControllerBase
             SortBy = sortBy,
             SortOrder = sortOrder,
             IngredientName = ingredientName,
+            TranslatedIngredientNames = translatedIngredientNames ?? [],
             PageNumber = pageNumber,
             PageSize = pageSize
         };

@@ -41,7 +41,8 @@ public class GetRecipesQueryHandler : IRequestHandler<GetRecipesQuery, Operation
             request.SortOrder,
             request.IngredientName,
             pageNumber,
-            pageSize);
+            pageSize,
+            request.TranslatedIngredientNames);
 
         var recipeDtos = recipes.Select(recipe => recipe.ToDto()).ToList();
 
