@@ -7,7 +7,7 @@ namespace Application.Recipes.Commands.CreateRecipe;
 /// <summary>
 /// Command to create a new recipe
 /// </summary>
-public record CreateRecipeCommand : IRequest<OperationResult<RecipeDto>>
+public record CreateRecipeCommand : IRequest<OperationResult<RecipeDto>>, IRecipeFields
 {
     public string Title { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;

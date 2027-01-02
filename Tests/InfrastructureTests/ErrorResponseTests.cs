@@ -81,13 +81,29 @@ public class ErrorResponseTests : IntegrationTestBase
     }
 
     [Fact]
-    public async Task Register_WithSwedishLettersInUserName_ShouldReturn400WithCode()
+    public async Task Register_WithSpaceInUserName_ShouldReturn400WithCode()
     {
         var response = await Client.PostAsJsonAsync("/api/v1/auth/register",
-            new { userName = "Åsa-Örjan", email = $"{CreateUniqueName()}@example.com", password = ValidPassword });
+            new { userName = "Anna Svensson", email = $"{CreateUniqueName()}@example.com", password = ValidPassword });
 
         var problem = await ReadProblemAsync(response, HttpStatusCode.BadRequest);
         GetCode(problem).Should().Be("user.userNameInvalid");
+    }
+
+    [Fact]
+    public async Task Register_WithSwedishLettersInUserName_ShouldWork()
+    {
+        var userName = $"Åsa-Örjan-{Guid.NewGuid():N}"[..20];
+
+        var user = await RegisterUserAsync(userName, $"{CreateUniqueName()}@example.com", ValidPassword);
+
+        user.User.UserName.Should().Be(userName);
+
+        // The same name in small letters is taken
+        var response = await Client.PostAsJsonAsync("/api/v1/auth/register",
+            new { userName = userName.ToLowerInvariant(), email = $"{CreateUniqueName()}@example.com", password = ValidPassword });
+        var problem = await ReadProblemAsync(response, HttpStatusCode.Conflict);
+        GetCode(problem).Should().Be("user.userNameTaken");
     }
 
     [Fact]
@@ -111,7 +127,7 @@ public class ErrorResponseTests : IntegrationTestBase
         await LogInAsNewUserAsync();
 
         var response = await Client.PostAsJsonAsync("/api/v1/recipes",
-            new { title = "", description = new string('a', 501), instructions = "Boil", servings = 1 });
+            new { title = "", description = new string('a', 1001), instructions = "Boil", servings = 1 });
 
         var problem = await ReadProblemAsync(response, HttpStatusCode.BadRequest);
         var errorCodes = (JsonElement)problem.Extensions["errorCodes"]!;
@@ -119,7 +135,7 @@ public class ErrorResponseTests : IntegrationTestBase
 
         var descriptionError = errorCodes.GetProperty("description")[0];
         descriptionError.GetProperty("code").GetString().Should().Be("recipe.descriptionTooLong");
-        descriptionError.GetProperty("values").GetProperty("maxLength").GetInt32().Should().Be(500);
+        descriptionError.GetProperty("values").GetProperty("maxLength").GetInt32().Should().Be(1000);
     }
 
     [Fact]

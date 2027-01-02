@@ -4,7 +4,7 @@ using MediatR;
 
 namespace Application.Recipes.Commands.UpdateRecipe;
 
-public class UpdateRecipeCommand : IRequest<OperationResult<RecipeDto>>
+public class UpdateRecipeCommand : IRequest<OperationResult<RecipeDto>>, IRecipeFields
 {
     public Guid Id { get; set; }
     public string Title { get; set; } = string.Empty;
