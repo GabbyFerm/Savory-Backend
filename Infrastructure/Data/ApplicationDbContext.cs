@@ -41,10 +41,13 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
             .Property(ri => ri.Unit)
             .HasMaxLength(20);
 
-        // Without a value the database saves 0, so the version of the API before this column still works
+        // Without a value the database saves 0, so the version of the API before this column still works.
+        // Our code always sets the position. EF Core must know that, or else it thinks that 0 means
+        // "no value" and keeps the old position when an ingredient is moved to the first place
         modelBuilder.Entity<RecipeIngredient>()
             .Property(ri => ri.Position)
-            .HasDefaultValue(0);
+            .HasDefaultValue(0)
+            .ValueGeneratedNever();
 
         // Configure Recipe -> User relationship
         modelBuilder.Entity<Recipe>()
