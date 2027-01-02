@@ -47,6 +47,7 @@ public static class DependencyInjection
 
             // User settings
             options.User.RequireUniqueEmail = true;
+            options.User.AllowedUserNameCharacters += "åäöÅÄÖ";
 
             // Lockout settings - stops someone from guessing a password over and over
             options.Lockout.MaxFailedAccessAttempts = 5;

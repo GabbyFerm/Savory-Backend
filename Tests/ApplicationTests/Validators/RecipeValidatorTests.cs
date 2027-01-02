@@ -60,6 +60,26 @@ public class RecipeValidatorTests
         updateResult.Errors.Any(e => e.PropertyName.EndsWith("Unit")).Should().Be(!isValid);
     }
 
+    [Theory]
+    [InlineData(1000, 5000, true)]
+    [InlineData(1001, 5001, false)]
+    public void CreateAndUpdate_ShouldHaveTheSameLimits(int descriptionLength, int instructionsLength, bool isValid)
+    {
+        var description = new string('a', descriptionLength);
+        var instructions = new string('a', instructionsLength);
+
+        var createResult = new CreateRecipeCommandValidator()
+            .TestValidate(new CreateRecipeCommand { Description = description, Instructions = instructions });
+        var updateResult = new UpdateRecipeCommandValidator()
+            .TestValidate(new UpdateRecipeCommand { Description = description, Instructions = instructions });
+
+        foreach (var fieldName in new[] { "Description", "Instructions" })
+        {
+            createResult.Errors.Any(e => e.PropertyName == fieldName).Should().Be(!isValid);
+            updateResult.Errors.Any(e => e.PropertyName == fieldName).Should().Be(!isValid);
+        }
+    }
+
     private static List<RecipeIngredientCreateDto> SameIngredientTwice()
     {
         var ingredientId = Guid.NewGuid();
