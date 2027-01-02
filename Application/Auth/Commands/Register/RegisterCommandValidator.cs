@@ -1,4 +1,6 @@
-﻿using FluentValidation;
+﻿using Application.Common.Errors;
+using Application.Common.Extensions;
+using FluentValidation;
 
 namespace Application.Auth.Commands.Register;
 
@@ -11,26 +13,26 @@ public class RegisterCommandValidator : AbstractValidator<RegisterCommand>
     {
         // UserName validation
         RuleFor(x => x.UserName)
-            .NotEmpty().WithMessage("Username is required")
-            .MinimumLength(3).WithMessage("Username must be at least 3 characters")
-            .MaximumLength(50).WithMessage("Username must not exceed 50 characters");
+            .NotEmpty().WithError(UserErrors.UserNameMissing)
+            .MinimumLength(3).WithError(UserErrors.UserNameTooShort)
+            .MaximumLength(50).WithError(UserErrors.UserNameTooLong);
 
         // Email validation
         RuleFor(x => x.Email)
-            .NotEmpty().WithMessage("Email is required")
-            .EmailAddress().WithMessage("Email must be a valid email address");
+            .NotEmpty().WithError(UserErrors.EmailMissing)
+            .EmailAddress().WithError(UserErrors.EmailInvalid);
 
         // Password validation (match Identity requirements)
         RuleFor(x => x.Password)
-            .NotEmpty().WithMessage("Password is required")
-            .MinimumLength(6).WithMessage("Password must be at least 6 characters")
-            .Matches(@"[A-Z]").WithMessage("Password must contain at least one uppercase letter")
-            .Matches(@"[a-z]").WithMessage("Password must contain at least one lowercase letter")
-            .Matches(@"[0-9]").WithMessage("Password must contain at least one digit");
+            .NotEmpty().WithError(UserErrors.PasswordMissing)
+            .MinimumLength(6).WithError(UserErrors.PasswordTooShort)
+            .Matches(@"[A-Z]").WithError(UserErrors.PasswordNeedsUppercase)
+            .Matches(@"[a-z]").WithError(UserErrors.PasswordNeedsLowercase)
+            .Matches(@"[0-9]").WithError(UserErrors.PasswordNeedsDigit);
 
         // AvatarColor validation (if provided)
         RuleFor(x => x.AvatarColor)
-            .Matches(@"^#[0-9A-Fa-f]{6}$").WithMessage("Avatar color must be a valid hex color (e.g., #FF5733)")
+            .Matches(@"^#[0-9A-Fa-f]{6}$").WithError(UserErrors.AvatarColorInvalid)
             .When(x => !string.IsNullOrEmpty(x.AvatarColor));
     }
 }

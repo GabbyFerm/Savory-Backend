@@ -1,4 +1,6 @@
-﻿using FluentValidation;
+﻿using Application.Common.Errors;
+using Application.Common.Extensions;
+using FluentValidation;
 
 namespace Application.Ingredients.Commands.CreateIngredient;
 
@@ -14,8 +16,8 @@ public class CreateIngredientCommandValidator : AbstractValidator<CreateIngredie
 
         // Unit validation
         RuleFor(x => x.Unit)
-            .NotEmpty().WithMessage("Unit is required")
-            .MaximumLength(20).WithMessage("Unit must not exceed 20 characters")
-            .Must(IngredientUnits.IsValid).WithMessage(IngredientUnits.ErrorMessage);
+            .NotEmpty().WithError(IngredientErrors.UnitMissing)
+            .MaximumLength(20).WithError(IngredientErrors.UnitTooLong)
+            .Must(IngredientUnits.IsValid).WithError(IngredientErrors.UnitInvalid);
     }
 }

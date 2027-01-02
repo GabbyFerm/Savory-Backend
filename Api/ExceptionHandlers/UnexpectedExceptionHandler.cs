@@ -1,3 +1,5 @@
+using Api.ErrorResponses;
+using Application.Common.Errors;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
@@ -36,7 +38,8 @@ public class UnexpectedExceptionHandler : IExceptionHandler
             ProblemDetails = new ProblemDetails
             {
                 Status = StatusCodes.Status500InternalServerError,
-                Detail = "Something went wrong on our side. Please try again later."
+                Detail = GeneralErrors.Unexpected.Message,
+                Extensions = GeneralErrors.Unexpected.ToExtensions()
             }
         });
     }

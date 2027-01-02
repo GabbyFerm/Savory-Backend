@@ -9,6 +9,7 @@ using Moq;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Text.Json;
 
 namespace Tests.InfrastructureTests;
 
@@ -35,6 +36,7 @@ public class ErrorResponseTests : IntegrationTestBase
 
         var problem = await ReadProblemAsync(response, HttpStatusCode.Unauthorized);
         problem.Detail.Should().Be("Invalid email or password");
+        GetCode(problem).Should().Be("user.invalidLogin");
     }
 
     [Fact]
@@ -73,7 +75,51 @@ public class ErrorResponseTests : IntegrationTestBase
         var response = await Client.PostAsJsonAsync("/api/v1/auth/register",
             new { userName = user.User.UserName, email = $"{CreateUniqueName()}@example.com", password = ValidPassword });
 
-        await ReadProblemAsync(response, HttpStatusCode.Conflict);
+        // ASP.NET Identity finds this one, so it checks that its errors are translated to ours
+        var problem = await ReadProblemAsync(response, HttpStatusCode.Conflict);
+        GetCode(problem).Should().Be("user.userNameTaken");
+    }
+
+    [Fact]
+    public async Task Register_WithSwedishLettersInUserName_ShouldReturn400WithCode()
+    {
+        var response = await Client.PostAsJsonAsync("/api/v1/auth/register",
+            new { userName = "Åsa-Örjan", email = $"{CreateUniqueName()}@example.com", password = ValidPassword });
+
+        var problem = await ReadProblemAsync(response, HttpStatusCode.BadRequest);
+        GetCode(problem).Should().Be("user.userNameInvalid");
+    }
+
+    [Fact]
+    public async Task CreateIngredient_ThatExists_ShouldReturnCodeWithItsName()
+    {
+        await LogInAsNewUserAsync();
+        var ingredient = new { name = $"Salt {Guid.NewGuid()}", unit = "g" };
+        await Client.PostAsJsonAsync("/api/v1/ingredients", ingredient);
+
+        var response = await Client.PostAsJsonAsync("/api/v1/ingredients", ingredient);
+
+        var problem = await ReadProblemAsync(response, HttpStatusCode.Conflict);
+        GetCode(problem).Should().Be("ingredient.alreadyExists");
+        var values = (JsonElement)problem.Extensions["values"]!;
+        values.GetProperty("name").GetString().Should().Be(ingredient.name);
+    }
+
+    [Fact]
+    public async Task CreateRecipe_WithTooLongDescription_ShouldReturnCodesPerField()
+    {
+        await LogInAsNewUserAsync();
+
+        var response = await Client.PostAsJsonAsync("/api/v1/recipes",
+            new { title = "", description = new string('a', 501), instructions = "Boil", servings = 1 });
+
+        var problem = await ReadProblemAsync(response, HttpStatusCode.BadRequest);
+        var errorCodes = (JsonElement)problem.Extensions["errorCodes"]!;
+        errorCodes.GetProperty("title")[0].GetProperty("code").GetString().Should().Be("recipe.titleMissing");
+
+        var descriptionError = errorCodes.GetProperty("description")[0];
+        descriptionError.GetProperty("code").GetString().Should().Be("recipe.descriptionTooLong");
+        descriptionError.GetProperty("values").GetProperty("maxLength").GetInt32().Should().Be(500);
     }
 
     [Fact]
@@ -143,7 +189,8 @@ public class ErrorResponseTests : IntegrationTestBase
 
         var response = await client.PostAsJsonAsync("/api/v1/ingredients", new { name = "Salt", unit = "g" });
 
-        await ReadProblemAsync(response, HttpStatusCode.InternalServerError);
+        var problem = await ReadProblemAsync(response, HttpStatusCode.InternalServerError);
+        GetCode(problem).Should().Be("general.unexpected");
         (await response.Content.ReadAsStringAsync()).Should().NotContain(secretMessage);
     }
 
@@ -160,6 +207,11 @@ public class ErrorResponseTests : IntegrationTestBase
         problem.Title.Should().NotBeNullOrEmpty();
         return problem;
     }
+
+    /// <summary>
+    /// The code that the frontend uses to show the error in another language
+    /// </summary>
+    private static string? GetCode(ProblemDetails problem) => problem.Extensions["code"]?.ToString();
 
     private async Task LogInAsNewUserAsync()
     {

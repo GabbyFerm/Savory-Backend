@@ -33,7 +33,7 @@ public class DashboardController : ApiControllerBase
 
         if (!result.IsSuccess)
         {
-            return ToProblem(result.ErrorType, result.ErrorMessage);
+            return ToProblem(result.Error!);
         }
 
         return Ok(result.Data);

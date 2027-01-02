@@ -1,3 +1,4 @@
+using Application.Common.Errors;
 using Application.Common.Models;
 using Application.Interfaces;
 using Domain.Entities;
@@ -41,28 +42,26 @@ public class DeleteAccountCommandHandler : IRequestHandler<DeleteAccountCommand,
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<bool>.Failure("User not authenticated", ErrorType.Unauthorized);
+            return OperationResult<bool>.Failure(UserErrors.NotAuthenticated);
         }
 
         // Get user from database
         var user = await _userManager.FindByIdAsync(userId.Value.ToString());
         if (user == null)
         {
-            return OperationResult<bool>.Failure("User not found", ErrorType.Unauthorized);
+            return OperationResult<bool>.Failure(UserErrors.NotFound);
         }
 
         // Wrong passwords are counted in the same way as when you log in
         var passwordCheck = await _signInManager.CheckPasswordSignInAsync(user, request.Password, lockoutOnFailure: true);
         if (passwordCheck.IsLockedOut)
         {
-            return OperationResult<bool>.Failure(
-                "Too many wrong passwords. Please try again in a few minutes.",
-                ErrorType.TooManyRequests);
+            return OperationResult<bool>.Failure(UserErrors.TooManyWrongPasswords);
         }
 
         if (!passwordCheck.Succeeded)
         {
-            return OperationResult<bool>.Failure("Incorrect password");
+            return OperationResult<bool>.Failure(UserErrors.WrongPassword);
         }
 
         var imagePaths = await _accountRepository.DeleteWithContentAsync(user);

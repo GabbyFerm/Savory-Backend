@@ -1,3 +1,5 @@
+using Api.ErrorResponses;
+using Application.Common.Errors;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Globalization;
@@ -71,7 +73,8 @@ public static class RateLimitingExtensions
             ProblemDetails = new ProblemDetails
             {
                 Status = StatusCodes.Status429TooManyRequests,
-                Detail = "Too many requests. Please wait a while and try again."
+                Detail = GeneralErrors.TooManyRequests.Message,
+                Extensions = GeneralErrors.TooManyRequests.ToExtensions()
             }
         });
     }

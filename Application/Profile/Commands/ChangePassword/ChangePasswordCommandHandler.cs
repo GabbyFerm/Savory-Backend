@@ -1,4 +1,6 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Errors;
+using Application.Common.Extensions;
+using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
 using Domain.Entities;
@@ -32,14 +34,14 @@ public class ChangePasswordCommandHandler : IRequestHandler<ChangePasswordComman
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<AuthResponseDto>.Failure("User not authenticated", ErrorType.Unauthorized);
+            return OperationResult<AuthResponseDto>.Failure(UserErrors.NotAuthenticated);
         }
 
         // Get user from database
         var user = await _userManager.FindByIdAsync(userId.Value.ToString());
         if (user == null)
         {
-            return OperationResult<AuthResponseDto>.Failure("User not found", ErrorType.Unauthorized);
+            return OperationResult<AuthResponseDto>.Failure(UserErrors.NotFound);
         }
 
         // Change password
@@ -50,8 +52,7 @@ public class ChangePasswordCommandHandler : IRequestHandler<ChangePasswordComman
 
         if (!result.Succeeded)
         {
-            return OperationResult<AuthResponseDto>.Failure(
-                string.Join(", ", result.Errors.Select(e => e.Description)));
+            return OperationResult<AuthResponseDto>.Failure(result.ToAppError());
         }
 
         // Replaces the refresh token, so someone who has the old one is logged out.

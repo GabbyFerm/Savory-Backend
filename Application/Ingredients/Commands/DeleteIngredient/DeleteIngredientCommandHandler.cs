@@ -1,3 +1,4 @@
+using Application.Common.Errors;
 using Application.Common.Models;
 using Application.Interfaces;
 using MediatR;
@@ -25,29 +26,26 @@ public class DeleteIngredientCommandHandler : IRequestHandler<DeleteIngredientCo
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult.Failure("User not authenticated", ErrorType.Unauthorized);
+            return OperationResult.Failure(UserErrors.NotAuthenticated);
         }
 
         // Someone else's ingredient gives the same answer as one that does not exist
         var ingredient = await _ingredientRepository.GetByIdForUserAsync(request.Id, userId.Value);
         if (ingredient == null)
         {
-            return OperationResult.Failure("Ingredient not found", ErrorType.NotFound);
+            return OperationResult.Failure(IngredientErrors.NotFound);
         }
 
         if (ingredient.IsShared)
         {
-            return OperationResult.Failure("Shared ingredients can't be removed", ErrorType.Forbidden);
+            return OperationResult.Failure(IngredientErrors.SharedCannotBeRemoved);
         }
 
         // The database would also remove the ingredient from every recipe without a warning, so stop here
         var recipeCount = await _ingredientRepository.CountRecipesWithIngredientAsync(ingredient.Id);
         if (recipeCount > 0)
         {
-            var recipes = recipeCount == 1 ? "1 recipe" : $"{recipeCount} recipes";
-            return OperationResult.Failure(
-                $"'{ingredient.Name}' is used in {recipes}. Remove it from there first.",
-                ErrorType.Conflict);
+            return OperationResult.Failure(IngredientErrors.UsedInRecipes(ingredient.Name, recipeCount));
         }
 
         await _ingredientRepository.DeleteAsync(ingredient.Id);

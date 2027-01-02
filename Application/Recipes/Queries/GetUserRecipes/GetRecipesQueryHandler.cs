@@ -1,4 +1,5 @@
-﻿using Application.Common.Mappings;
+﻿using Application.Common.Errors;
+using Application.Common.Mappings;
 using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
@@ -25,7 +26,7 @@ public class GetRecipesQueryHandler : IRequestHandler<GetRecipesQuery, Operation
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<PagedResult<RecipeDto>>.Failure("User not authenticated", ErrorType.Unauthorized);
+            return OperationResult<PagedResult<RecipeDto>>.Failure(UserErrors.NotAuthenticated);
         }
 
         // Apply defaults if not provided

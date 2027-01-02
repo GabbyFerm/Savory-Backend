@@ -1,3 +1,4 @@
+using Api.ErrorResponses;
 using Application.Common.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,9 +12,9 @@ public abstract class ApiControllerBase : ControllerBase
     /// <summary>
     /// Turns a failed operation into ProblemDetails with the matching status code
     /// </summary>
-    protected ObjectResult ToProblem(ErrorType errorType, string? message)
+    protected ObjectResult ToProblem(AppError error)
     {
-        var statusCode = errorType switch
+        var statusCode = error.Type switch
         {
             ErrorType.Unauthorized => StatusCodes.Status401Unauthorized,
             ErrorType.Forbidden => StatusCodes.Status403Forbidden,
@@ -23,6 +24,6 @@ public abstract class ApiControllerBase : ControllerBase
             _ => StatusCodes.Status400BadRequest
         };
 
-        return Problem(detail: message, statusCode: statusCode);
+        return Problem(detail: error.Message, statusCode: statusCode, extensions: error.ToExtensions());
     }
 }

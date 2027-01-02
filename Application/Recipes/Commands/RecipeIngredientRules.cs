@@ -1,3 +1,5 @@
+using Application.Common.Errors;
+using Application.Common.Extensions;
 using Application.DTOs;
 using FluentValidation;
 
@@ -17,7 +19,7 @@ public static class RecipeIngredientRules
     {
         return ruleBuilder
             .Must(HaveUniqueIngredients)
-            .WithMessage("Each ingredient can only be added once");
+            .WithError(RecipeErrors.IngredientRepeated);
     }
 
     private static bool HaveUniqueIngredients(List<RecipeIngredientCreateDto>? ingredients)

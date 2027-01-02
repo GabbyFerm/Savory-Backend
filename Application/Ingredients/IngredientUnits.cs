@@ -10,13 +10,11 @@ public static class IngredientUnits
     /// </summary>
     private static readonly string[] WithoutQuantity = ["to taste", "as needed"];
 
-    private static readonly string[] All =
+    public static readonly IReadOnlyList<string> All =
     [
         "g", "kg", "ml", "dl", "l", "tsp", "tbsp", "cup", "oz", "lb", "pcs", "cloves", "pinch",
         .. WithoutQuantity
     ];
-
-    public static readonly string ErrorMessage = $"Unit must be one of: {string.Join(", ", All)}";
 
     public static bool IsValid(string unit) => All.Contains(unit.ToLowerInvariant());
 

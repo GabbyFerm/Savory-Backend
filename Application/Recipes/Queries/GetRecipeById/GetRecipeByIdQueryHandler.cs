@@ -1,4 +1,5 @@
-﻿using Application.Common.Mappings;
+﻿using Application.Common.Errors;
+using Application.Common.Mappings;
 using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
@@ -26,7 +27,7 @@ public class GetRecipeByIdQueryHandler : IRequestHandler<GetRecipeByIdQuery, Ope
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<RecipeDto>.Failure("User not authenticated", ErrorType.Unauthorized);
+            return OperationResult<RecipeDto>.Failure(UserErrors.NotAuthenticated);
         }
 
         // Get recipe with full details (includes category and ingredients)
@@ -35,7 +36,7 @@ public class GetRecipeByIdQueryHandler : IRequestHandler<GetRecipeByIdQuery, Ope
         // Check if recipe exists
         if (recipe == null || recipe.UserId != userId.Value)
         {
-            return OperationResult<RecipeDto>.Failure("Recipe not found", ErrorType.NotFound);
+            return OperationResult<RecipeDto>.Failure(RecipeErrors.NotFound);
         }
 
         // Map to DTO

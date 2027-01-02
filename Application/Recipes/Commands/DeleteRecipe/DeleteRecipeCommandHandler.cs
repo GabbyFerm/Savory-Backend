@@ -1,4 +1,5 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Errors;
+using Application.Common.Models;
 using Application.Interfaces;
 using MediatR;
 
@@ -26,14 +27,14 @@ public class DeleteRecipeCommandHandler : IRequestHandler<DeleteRecipeCommand, O
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult.Failure("User not authenticated", ErrorType.Unauthorized);
+            return OperationResult.Failure(UserErrors.NotAuthenticated);
         }
 
         // Load existing recipe
         var recipe = await _recipeRepository.GetByIdAsync(request.Id);
         if (recipe == null || recipe.UserId != userId.Value)
         {
-            return OperationResult.Failure("Recipe not found", ErrorType.NotFound);
+            return OperationResult.Failure(RecipeErrors.NotFound);
         }
 
         await _recipeRepository.DeleteAsync(request.Id);

@@ -1,3 +1,5 @@
+using Application.Common.Errors;
+using Application.Common.Extensions;
 using FluentValidation;
 
 namespace Application.Ingredients.Commands.DeleteIngredient;
@@ -10,6 +12,6 @@ public class DeleteIngredientCommandValidator : AbstractValidator<DeleteIngredie
     public DeleteIngredientCommandValidator()
     {
         RuleFor(x => x.Id)
-            .NotEmpty().WithMessage("Ingredient ID is required");
+            .NotEmpty().WithError(IngredientErrors.IdMissing);
     }
 }

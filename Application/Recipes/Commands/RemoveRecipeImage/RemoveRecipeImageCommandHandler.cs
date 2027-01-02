@@ -1,3 +1,4 @@
+using Application.Common.Errors;
 using Application.Common.Models;
 using Application.Interfaces;
 using MediatR;
@@ -26,14 +27,14 @@ public class RemoveRecipeImageCommandHandler : IRequestHandler<RemoveRecipeImage
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult.Failure("User not authenticated", ErrorType.Unauthorized);
+            return OperationResult.Failure(UserErrors.NotAuthenticated);
         }
 
         // Same answer for a missing recipe and someone else's, so nobody can find out which ids exist
         var recipe = await _recipeRepository.GetByIdAsync(request.RecipeId);
         if (recipe == null || recipe.UserId != userId.Value)
         {
-            return OperationResult.Failure("Recipe not found", ErrorType.NotFound);
+            return OperationResult.Failure(RecipeErrors.NotFound);
         }
 
         // Nothing to remove, so the recipe is already in the state the user asked for

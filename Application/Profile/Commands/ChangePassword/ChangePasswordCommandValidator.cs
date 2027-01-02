@@ -1,4 +1,6 @@
-﻿using FluentValidation;
+﻿using Application.Common.Errors;
+using Application.Common.Extensions;
+using FluentValidation;
 
 namespace Application.Profile.Commands.ChangePassword;
 
@@ -11,19 +13,19 @@ public class ChangePasswordCommandValidator : AbstractValidator<ChangePasswordCo
     {
         // Current password validation
         RuleFor(x => x.CurrentPassword)
-            .NotEmpty().WithMessage("Current password is required");
+            .NotEmpty().WithError(UserErrors.CurrentPasswordMissing);
 
         // New password validation (match Identity requirements)
         RuleFor(x => x.NewPassword)
-            .NotEmpty().WithMessage("New password is required")
-            .MinimumLength(6).WithMessage("Password must be at least 6 characters")
-            .Matches(@"[A-Z]").WithMessage("Password must contain at least one uppercase letter")
-            .Matches(@"[a-z]").WithMessage("Password must contain at least one lowercase letter")
-            .Matches(@"[0-9]").WithMessage("Password must contain at least one digit");
+            .NotEmpty().WithError(UserErrors.NewPasswordMissing)
+            .MinimumLength(6).WithError(UserErrors.PasswordTooShort)
+            .Matches(@"[A-Z]").WithError(UserErrors.PasswordNeedsUppercase)
+            .Matches(@"[a-z]").WithError(UserErrors.PasswordNeedsLowercase)
+            .Matches(@"[0-9]").WithError(UserErrors.PasswordNeedsDigit);
 
         // Confirm password validation
         RuleFor(x => x.ConfirmPassword)
-            .NotEmpty().WithMessage("Confirm password is required")
-            .Equal(x => x.NewPassword).WithMessage("Passwords do not match");
+            .NotEmpty().WithError(UserErrors.ConfirmPasswordMissing)
+            .Equal(x => x.NewPassword).WithError(UserErrors.PasswordsDiffer);
     }
 }

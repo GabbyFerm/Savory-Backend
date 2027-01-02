@@ -1,4 +1,6 @@
-﻿using FluentValidation;
+﻿using Application.Common.Errors;
+using Application.Common.Extensions;
+using FluentValidation;
 
 namespace Application.Recipes.Queries.GetRecipeById;
 
@@ -11,6 +13,6 @@ public class GetRecipeByIdQueryValidator : AbstractValidator<GetRecipeByIdQuery>
     {
         // Id validation
         RuleFor(x => x.Id)
-            .NotEmpty().WithMessage("Recipe ID is required");
+            .NotEmpty().WithError(RecipeErrors.IdMissing);
     }
 }

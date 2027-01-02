@@ -1,4 +1,5 @@
-﻿using Application.Common.Mappings;
+﻿using Application.Common.Errors;
+using Application.Common.Mappings;
 using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
@@ -27,7 +28,7 @@ public class GetIngredientByIdQueryHandler : IRequestHandler<GetIngredientByIdQu
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<IngredientDto>.Failure("User not authenticated", ErrorType.Unauthorized);
+            return OperationResult<IngredientDto>.Failure(UserErrors.NotAuthenticated);
         }
 
         // Someone else's ingredient gives the same answer as one that does not exist
@@ -35,7 +36,7 @@ public class GetIngredientByIdQueryHandler : IRequestHandler<GetIngredientByIdQu
 
         if (ingredient == null)
         {
-            return OperationResult<IngredientDto>.Failure("Ingredient not found", ErrorType.NotFound);
+            return OperationResult<IngredientDto>.Failure(IngredientErrors.NotFound);
         }
 
         var ingredientDto = ingredient.ToDto();
