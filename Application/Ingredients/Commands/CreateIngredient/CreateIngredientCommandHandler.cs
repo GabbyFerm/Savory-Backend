@@ -1,4 +1,5 @@
-﻿using Application.Common.Mappings;
+﻿using Application.Common.Errors;
+using Application.Common.Mappings;
 using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
@@ -28,7 +29,7 @@ public class CreateIngredientCommandHandler : IRequestHandler<CreateIngredientCo
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<IngredientDto>.Failure("User not authenticated", ErrorType.Unauthorized);
+            return OperationResult<IngredientDto>.Failure(UserErrors.NotAuthenticated);
         }
 
         // The name must be new among the shared ingredients and the user's own.
@@ -36,7 +37,7 @@ public class CreateIngredientCommandHandler : IRequestHandler<CreateIngredientCo
         var existingIngredient = await _ingredientRepository.GetByNameForUserAsync(request.Name, userId.Value);
         if (existingIngredient != null)
         {
-            return OperationResult<IngredientDto>.Failure($"Ingredient '{request.Name}' already exists", ErrorType.Conflict);
+            return OperationResult<IngredientDto>.Failure(IngredientErrors.AlreadyExists(request.Name));
         }
 
         // Create a private ingredient that only this user can see

@@ -1,4 +1,6 @@
-﻿using FluentValidation;
+﻿using Application.Common.Errors;
+using Application.Common.Extensions;
+using FluentValidation;
 
 namespace Application.Recipes.Commands.DeleteRecipe;
 
@@ -11,6 +13,6 @@ public class DeleteRecipeCommandValidator : AbstractValidator<DeleteRecipeComman
     {
         // Id validation
         RuleFor(x => x.Id)
-            .NotEmpty().WithMessage("Recipe ID is required");
+            .NotEmpty().WithError(RecipeErrors.IdMissing);
     }
 }

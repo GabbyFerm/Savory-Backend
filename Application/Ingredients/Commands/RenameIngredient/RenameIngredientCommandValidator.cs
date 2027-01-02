@@ -1,3 +1,5 @@
+using Application.Common.Errors;
+using Application.Common.Extensions;
 using FluentValidation;
 
 namespace Application.Ingredients.Commands.RenameIngredient;
@@ -10,7 +12,7 @@ public class RenameIngredientCommandValidator : AbstractValidator<RenameIngredie
     public RenameIngredientCommandValidator()
     {
         RuleFor(x => x.Id)
-            .NotEmpty().WithMessage("Ingredient ID is required");
+            .NotEmpty().WithError(IngredientErrors.IdMissing);
 
         RuleFor(x => x.Name).MustBeIngredientName();
     }

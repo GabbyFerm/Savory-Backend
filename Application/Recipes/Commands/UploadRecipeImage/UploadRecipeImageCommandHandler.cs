@@ -1,4 +1,5 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Errors;
+using Application.Common.Models;
 using Application.Interfaces;
 using MediatR;
 
@@ -26,21 +27,20 @@ public class UploadRecipeImageCommandHandler : IRequestHandler<UploadRecipeImage
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<string>.Failure("User not authenticated", ErrorType.Unauthorized);
+            return OperationResult<string>.Failure(UserErrors.NotAuthenticated);
         }
 
         // Validate image
         if (!_imageService.ValidateImage(request.FileName, request.FileSize))
         {
-            return OperationResult<string>.Failure(
-                "Invalid image file. Allowed formats: jpg, jpeg, png, webp. Max size: 5MB");
+            return OperationResult<string>.Failure(RecipeErrors.ImageInvalid);
         }
 
         // Load recipe
         var recipe = await _recipeRepository.GetByIdAsync(request.RecipeId);
         if (recipe == null || recipe.UserId != userId.Value)
         {
-            return OperationResult<string>.Failure("Recipe not found", ErrorType.NotFound);
+            return OperationResult<string>.Failure(RecipeErrors.NotFound);
         }
 
         // Delete old image if exists

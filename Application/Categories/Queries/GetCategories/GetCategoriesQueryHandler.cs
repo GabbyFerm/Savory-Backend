@@ -1,4 +1,5 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Errors;
+using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
 using MediatR;
@@ -25,7 +26,7 @@ public class GetCategoriesQueryHandler : IRequestHandler<GetCategoriesQuery, Ope
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<List<CategoryWithCountDto>>.Failure("User not authenticated", ErrorType.Unauthorized);
+            return OperationResult<List<CategoryWithCountDto>>.Failure(UserErrors.NotAuthenticated);
         }
 
         // Get all categories

@@ -1,4 +1,5 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Errors;
+using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
 using Domain.Entities;
@@ -29,21 +30,19 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, OperationResult
         var user = await _userManager.FindByEmailAsync(request.Email);
         if (user == null)
         {
-            return OperationResult<AuthResponseDto>.Failure("Invalid email or password", ErrorType.Unauthorized);
+            return OperationResult<AuthResponseDto>.Failure(UserErrors.InvalidLogin);
         }
 
         // Verify password. Wrong passwords are counted, and too many of them lock the account for a while
         var result = await _signInManager.CheckPasswordSignInAsync(user, request.Password, lockoutOnFailure: true);
         if (result.IsLockedOut)
         {
-            return OperationResult<AuthResponseDto>.Failure(
-                "Too many failed login attempts. Please try again in a few minutes.",
-                ErrorType.TooManyRequests);
+            return OperationResult<AuthResponseDto>.Failure(UserErrors.TooManyLoginAttempts);
         }
 
         if (!result.Succeeded)
         {
-            return OperationResult<AuthResponseDto>.Failure("Invalid email or password", ErrorType.Unauthorized);
+            return OperationResult<AuthResponseDto>.Failure(UserErrors.InvalidLogin);
         }
 
         return OperationResult<AuthResponseDto>.Success(await _authSessionService.StartAsync(user));

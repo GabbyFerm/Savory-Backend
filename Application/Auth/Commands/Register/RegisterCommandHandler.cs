@@ -1,4 +1,5 @@
-﻿using Application.Common.Extensions;
+﻿using Application.Common.Errors;
+using Application.Common.Extensions;
 using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
@@ -25,7 +26,7 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Operation
         var existingUser = await _userManager.FindByEmailAsync(request.Email);
         if (existingUser != null)
         {
-            return OperationResult<AuthResponseDto>.Failure("User with this email already exists", ErrorType.Conflict);
+            return OperationResult<AuthResponseDto>.Failure(UserErrors.EmailTaken);
         }
 
         // Create new user
@@ -41,8 +42,7 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Operation
 
         if (!result.Succeeded)
         {
-            var errors = string.Join(", ", result.Errors.Select(e => e.Description));
-            return OperationResult<AuthResponseDto>.Failure($"Registration failed: {errors}", result.GetErrorType());
+            return OperationResult<AuthResponseDto>.Failure(result.ToAppError());
         }
 
         // The new user is logged in right away

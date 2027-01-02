@@ -1,4 +1,5 @@
-﻿using Application.Interfaces;
+﻿using Application.Common.Errors;
+using Application.Interfaces;
 using Application.Recipes.Commands.CreateRecipe;
 using Domain.Entities;
 using FluentAssertions;
@@ -100,7 +101,7 @@ public class CreateRecipeCommandHandlerTests
         // Assert
         result.Should().NotBeNull();
         result.IsSuccess.Should().BeFalse();
-        result.ErrorMessage.Should().Be("User not authenticated");
+        result.Error.Should().Be(UserErrors.NotAuthenticated);
 
         _mockRecipeRepository.Verify(x => x.AddAsync(It.IsAny<Recipe>()), Times.Never);
     }

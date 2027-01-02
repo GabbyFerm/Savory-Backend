@@ -1,4 +1,6 @@
-﻿using FluentValidation;
+﻿using Application.Common.Errors;
+using Application.Common.Extensions;
+using FluentValidation;
 
 namespace Application.Recipes.Queries.GetUserRecipes;
 
@@ -11,31 +13,31 @@ public class GetRecipesQueryValidator : AbstractValidator<GetRecipesQuery>
     {
         // PageNumber validation
         RuleFor(x => x.PageNumber)
-            .GreaterThanOrEqualTo(1).WithMessage("Page number must be at least 1");
+            .GreaterThanOrEqualTo(1).WithError(GeneralErrors.PageNumberTooLow);
 
         // PageSize validation
         RuleFor(x => x.PageSize)
-            .GreaterThanOrEqualTo(1).WithMessage("Page size must be at least 1")
-            .LessThanOrEqualTo(100).WithMessage("Page size cannot exceed 100");
+            .GreaterThanOrEqualTo(1).WithError(GeneralErrors.PageSizeTooLow)
+            .LessThanOrEqualTo(100).WithError(GeneralErrors.PageSizeTooHigh);
 
         // SearchTerm validation (optional)
         RuleFor(x => x.SearchTerm)
-            .MaximumLength(200).WithMessage("Search term must not exceed 200 characters")
+            .MaximumLength(200).WithError(RecipeErrors.SearchTermTooLong)
             .When(x => !string.IsNullOrWhiteSpace(x.SearchTerm));
 
         // IngredientName validation (optional)
         RuleFor(x => x.IngredientName)
-            .MaximumLength(100).WithMessage("Ingredient name must not exceed 100 characters")
+            .MaximumLength(100).WithError(IngredientErrors.NameTooLong)
             .When(x => !string.IsNullOrWhiteSpace(x.IngredientName));
 
         // SortBy validation (optional)
         RuleFor(x => x.SortBy)
-            .Must(BeValidSortField).WithMessage("Invalid sort field. Valid options: title, categoryname, createddate, cooktime")
+            .Must(BeValidSortField).WithError(RecipeErrors.SortFieldInvalid)
             .When(x => !string.IsNullOrWhiteSpace(x.SortBy));
 
         // SortOrder validation (optional)
         RuleFor(x => x.SortOrder)
-            .Must(BeValidSortOrder).WithMessage("Invalid sort order. Valid options: asc, desc")
+            .Must(BeValidSortOrder).WithError(RecipeErrors.SortOrderInvalid)
             .When(x => !string.IsNullOrWhiteSpace(x.SortOrder));
     }
 

@@ -1,4 +1,5 @@
-﻿using Api.Routing;
+﻿using Application.Common.Errors;
+using Api.Routing;
 using Application.Common.Models;
 using Application.Recipes.Commands.CreateRecipe;
 using Application.Recipes.Commands.DeleteRecipe;
@@ -65,7 +66,7 @@ public class RecipeController : ApiControllerBase
 
         if (!result.IsSuccess)
         {
-            return ToProblem(result.ErrorType, result.ErrorMessage);
+            return ToProblem(result.Error!);
         }
 
         return Ok(result.Data);
@@ -84,7 +85,7 @@ public class RecipeController : ApiControllerBase
 
         if (!result.IsSuccess)
         {
-            return ToProblem(result.ErrorType, result.ErrorMessage);
+            return ToProblem(result.Error!);
         }
 
         return Ok(result.Data);
@@ -102,7 +103,7 @@ public class RecipeController : ApiControllerBase
 
         if (!result.IsSuccess)
         {
-            return ToProblem(result.ErrorType, result.ErrorMessage);
+            return ToProblem(result.Error!);
         }
 
         return CreatedAtAction(
@@ -123,7 +124,7 @@ public class RecipeController : ApiControllerBase
     {
         if (file == null || file.Length == 0)
         {
-            return ToProblem(ErrorType.BadRequest, "No file uploaded");
+            return ToProblem(RecipeErrors.ImageMissing);
         }
 
         var command = new UploadRecipeImageCommand
@@ -138,7 +139,7 @@ public class RecipeController : ApiControllerBase
 
         if (!result.IsSuccess)
         {
-            return ToProblem(result.ErrorType, result.ErrorMessage);
+            return ToProblem(result.Error!);
         }
 
         return Ok(new { ImageUrl = result.Data });
@@ -156,7 +157,7 @@ public class RecipeController : ApiControllerBase
 
         if (!result.IsSuccess)
         {
-            return ToProblem(result.ErrorType, result.ErrorMessage);
+            return ToProblem(result.Error!);
         }
 
         return NoContent();
@@ -173,14 +174,14 @@ public class RecipeController : ApiControllerBase
     {
         if (id != command.Id)
         {
-            return ToProblem(ErrorType.BadRequest, "Route ID does not match body ID");
+            return ToProblem(RecipeErrors.IdsDiffer);
         }
 
         var result = await _mediator.Send(command);
 
         if (!result.IsSuccess)
         {
-            return ToProblem(result.ErrorType, result.ErrorMessage);
+            return ToProblem(result.Error!);
         }
 
         return Ok(result.Data);
@@ -198,7 +199,7 @@ public class RecipeController : ApiControllerBase
 
         if (!result.IsSuccess)
         {
-            return ToProblem(result.ErrorType, result.ErrorMessage);
+            return ToProblem(result.Error!);
         }
 
         return NoContent();

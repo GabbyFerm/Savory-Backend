@@ -1,4 +1,5 @@
-﻿using Application.Common.Extensions;
+﻿using Application.Common.Errors;
+using Application.Common.Extensions;
 using Application.Common.Mappings;
 using Application.Common.Models;
 using Application.DTOs;
@@ -29,14 +30,14 @@ public class UpdateProfileCommandHandler : IRequestHandler<UpdateProfileCommand,
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<UserProfileDto>.Failure("User not authenticated", ErrorType.Unauthorized);
+            return OperationResult<UserProfileDto>.Failure(UserErrors.NotAuthenticated);
         }
 
         // Get user from database
         var user = await _userManager.FindByIdAsync(userId.Value.ToString());
         if (user == null)
         {
-            return OperationResult<UserProfileDto>.Failure("User not found", ErrorType.Unauthorized);
+            return OperationResult<UserProfileDto>.Failure(UserErrors.NotFound);
         }
 
         // Update username if provided
@@ -52,7 +53,7 @@ public class UpdateProfileCommandHandler : IRequestHandler<UpdateProfileCommand,
             var existingUser = await _userManager.FindByEmailAsync(request.Email);
             if (existingUser != null && existingUser.Id != user.Id)
             {
-                return OperationResult<UserProfileDto>.Failure("Email is already taken", ErrorType.Conflict);
+                return OperationResult<UserProfileDto>.Failure(UserErrors.EmailTaken);
             }
 
             user.Email = request.Email;
@@ -68,9 +69,7 @@ public class UpdateProfileCommandHandler : IRequestHandler<UpdateProfileCommand,
         var result = await _userManager.UpdateAsync(user);
         if (!result.Succeeded)
         {
-            return OperationResult<UserProfileDto>.Failure(
-                string.Join(", ", result.Errors.Select(e => e.Description)),
-                result.GetErrorType());
+            return OperationResult<UserProfileDto>.Failure(result.ToAppError());
         }
 
         // Return updated profile
