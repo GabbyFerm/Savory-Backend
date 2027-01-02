@@ -1,3 +1,4 @@
+using Application.Common.Errors;
 using Application.Common.Models;
 using Microsoft.AspNetCore.Identity;
 
@@ -6,14 +7,19 @@ namespace Application.Common.Extensions;
 public static class IdentityResultExtensions
 {
     /// <summary>
-    /// A taken username or email is a conflict. Everything else is a bad request, such as a weak password
+    /// Translates the first error from ASP.NET Identity to one of our own errors
     /// </summary>
-    public static ErrorType GetErrorType(this IdentityResult result)
+    public static AppError ToAppError(this IdentityResult result)
     {
-        var isDuplicate = result.Errors.Any(error =>
-            error.Code is nameof(IdentityErrorDescriber.DuplicateUserName)
-                or nameof(IdentityErrorDescriber.DuplicateEmail));
+        var identityError = result.Errors.First();
 
-        return isDuplicate ? ErrorType.Conflict : ErrorType.BadRequest;
+        return identityError.Code switch
+        {
+            nameof(IdentityErrorDescriber.DuplicateUserName) => UserErrors.UserNameTaken,
+            nameof(IdentityErrorDescriber.DuplicateEmail) => UserErrors.EmailTaken,
+            nameof(IdentityErrorDescriber.InvalidUserName) => UserErrors.UserNameInvalid,
+            nameof(IdentityErrorDescriber.PasswordMismatch) => UserErrors.WrongPassword,
+            _ => UserErrors.NotSaved(identityError.Description)
+        };
     }
 }

@@ -1,3 +1,5 @@
+using Application.Common.Errors;
+using Application.Common.Extensions;
 using FluentValidation;
 
 namespace Application.Profile.Commands.DeleteAccount;
@@ -10,6 +12,6 @@ public class DeleteAccountCommandValidator : AbstractValidator<DeleteAccountComm
     public DeleteAccountCommandValidator()
     {
         RuleFor(x => x.Password)
-            .NotEmpty().WithMessage("Password is required");
+            .NotEmpty().WithError(UserErrors.PasswordMissing);
     }
 }

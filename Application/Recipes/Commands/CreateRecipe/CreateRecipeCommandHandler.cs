@@ -1,4 +1,5 @@
-﻿using Application.Common.Mappings;
+﻿using Application.Common.Errors;
+using Application.Common.Mappings;
 using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
@@ -32,14 +33,14 @@ public class CreateRecipeCommandHandler : IRequestHandler<CreateRecipeCommand, O
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<RecipeDto>.Failure("User not authenticated", ErrorType.Unauthorized);
+            return OperationResult<RecipeDto>.Failure(UserErrors.NotAuthenticated);
         }
 
         // All ingredients must exist, and be shared or the user's own
         var ingredientIds = request.Ingredients.Select(ingredient => ingredient.IngredientId);
         if (!await _ingredientRepository.AreAllAvailableToUserAsync(ingredientIds, userId.Value))
         {
-            return OperationResult<RecipeDto>.Failure("One or more ingredients were not found", ErrorType.BadRequest);
+            return OperationResult<RecipeDto>.Failure(RecipeErrors.IngredientsNotFound);
         }
 
         // Create recipe entity

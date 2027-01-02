@@ -1,3 +1,5 @@
+using Application.Common.Errors;
+using Application.Common.Extensions;
 using FluentValidation;
 
 namespace Application.Ingredients;
@@ -13,7 +15,7 @@ public static class IngredientValidationRules
     public static IRuleBuilderOptions<T, string> MustBeIngredientName<T>(this IRuleBuilder<T, string> ruleBuilder)
     {
         return ruleBuilder
-            .NotEmpty().WithMessage("Ingredient name is required")
-            .MaximumLength(100).WithMessage("Ingredient name must not exceed 100 characters");
+            .NotEmpty().WithError(IngredientErrors.NameMissing)
+            .MaximumLength(100).WithError(IngredientErrors.NameTooLong);
     }
 }

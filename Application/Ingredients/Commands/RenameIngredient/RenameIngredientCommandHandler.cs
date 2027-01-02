@@ -1,3 +1,4 @@
+using Application.Common.Errors;
 using Application.Common.Mappings;
 using Application.Common.Models;
 using Application.DTOs;
@@ -27,19 +28,19 @@ public class RenameIngredientCommandHandler : IRequestHandler<RenameIngredientCo
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<IngredientDto>.Failure("User not authenticated", ErrorType.Unauthorized);
+            return OperationResult<IngredientDto>.Failure(UserErrors.NotAuthenticated);
         }
 
         // Someone else's ingredient gives the same answer as one that does not exist
         var ingredient = await _ingredientRepository.GetByIdForUserAsync(request.Id, userId.Value);
         if (ingredient == null)
         {
-            return OperationResult<IngredientDto>.Failure("Ingredient not found", ErrorType.NotFound);
+            return OperationResult<IngredientDto>.Failure(IngredientErrors.NotFound);
         }
 
         if (ingredient.IsShared)
         {
-            return OperationResult<IngredientDto>.Failure("Shared ingredients can't be changed", ErrorType.Forbidden);
+            return OperationResult<IngredientDto>.Failure(IngredientErrors.SharedCannotBeChanged);
         }
 
         // The ingredient may keep its own name, for example to change "tofu" to "Tofu"
@@ -47,7 +48,7 @@ public class RenameIngredientCommandHandler : IRequestHandler<RenameIngredientCo
         var ingredientWithSameName = await _ingredientRepository.GetByNameForUserAsync(newName, userId.Value);
         if (ingredientWithSameName != null && ingredientWithSameName.Id != ingredient.Id)
         {
-            return OperationResult<IngredientDto>.Failure($"Ingredient '{newName}' already exists", ErrorType.Conflict);
+            return OperationResult<IngredientDto>.Failure(IngredientErrors.AlreadyExists(newName));
         }
 
         // Recipes store the ingredient's id, so they all show the new name

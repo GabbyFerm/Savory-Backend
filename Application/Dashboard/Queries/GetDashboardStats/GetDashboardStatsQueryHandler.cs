@@ -1,4 +1,5 @@
-﻿using Application.Common.Mappings;
+﻿using Application.Common.Errors;
+using Application.Common.Mappings;
 using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
@@ -28,7 +29,7 @@ public class GetDashboardStatsQueryHandler : IRequestHandler<GetDashboardStatsQu
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<DashboardStatsDto>.Failure("User not authenticated", ErrorType.Unauthorized);
+            return OperationResult<DashboardStatsDto>.Failure(UserErrors.NotAuthenticated);
         }
 
         // Get statistics using repository methods

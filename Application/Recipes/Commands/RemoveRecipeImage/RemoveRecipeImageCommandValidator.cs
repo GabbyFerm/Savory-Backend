@@ -1,3 +1,5 @@
+using Application.Common.Errors;
+using Application.Common.Extensions;
 using FluentValidation;
 
 namespace Application.Recipes.Commands.RemoveRecipeImage;
@@ -10,6 +12,6 @@ public class RemoveRecipeImageCommandValidator : AbstractValidator<RemoveRecipeI
     public RemoveRecipeImageCommandValidator()
     {
         RuleFor(x => x.RecipeId)
-            .NotEmpty().WithMessage("Recipe ID is required");
+            .NotEmpty().WithError(RecipeErrors.IdMissing);
     }
 }

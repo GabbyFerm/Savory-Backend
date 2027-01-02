@@ -1,4 +1,6 @@
-﻿using FluentValidation;
+﻿using Application.Common.Errors;
+using Application.Common.Extensions;
+using FluentValidation;
 
 namespace Application.Recipes.Commands.UploadRecipeImage;
 
@@ -10,12 +12,12 @@ public class UploadRecipeImageCommandValidator : AbstractValidator<UploadRecipeI
     public UploadRecipeImageCommandValidator()
     {
         RuleFor(x => x.RecipeId)
-            .NotEmpty().WithMessage("Recipe ID is required");
+            .NotEmpty().WithError(RecipeErrors.IdMissing);
 
         RuleFor(x => x.FileName)
-            .NotEmpty().WithMessage("File name is required");
+            .NotEmpty().WithError(RecipeErrors.ImageNameMissing);
 
         RuleFor(x => x.FileSize)
-            .GreaterThan(0).WithMessage("File is empty");
+            .GreaterThan(0).WithError(RecipeErrors.ImageEmpty);
     }
 }

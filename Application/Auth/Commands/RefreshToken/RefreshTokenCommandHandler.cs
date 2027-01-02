@@ -1,4 +1,5 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Errors;
+using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
 using Domain.Entities;
@@ -32,30 +33,30 @@ public class RefreshTokenCommandHandler
         var principal = _jwtService.GetPrincipalFromExpiredToken(request.AccessToken);
         if (principal == null)
         {
-            return OperationResult<AuthResponseDto>.Failure("Invalid access token", ErrorType.Unauthorized);
+            return OperationResult<AuthResponseDto>.Failure(UserErrors.InvalidAccessToken);
         }
 
         var userId = principal.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
         if (string.IsNullOrEmpty(userId))
         {
-            return OperationResult<AuthResponseDto>.Failure("Invalid token claims", ErrorType.Unauthorized);
+            return OperationResult<AuthResponseDto>.Failure(UserErrors.InvalidTokenClaims);
         }
 
         var user = await _userManager.FindByIdAsync(userId);
         if (user == null)
         {
-            return OperationResult<AuthResponseDto>.Failure("User not found", ErrorType.Unauthorized);
+            return OperationResult<AuthResponseDto>.Failure(UserErrors.NotFound);
         }
 
         // Validate refresh token. The user has none after logging out
         if (string.IsNullOrEmpty(user.RefreshToken) || user.RefreshToken != request.RefreshToken)
         {
-            return OperationResult<AuthResponseDto>.Failure("Invalid refresh token", ErrorType.Unauthorized);
+            return OperationResult<AuthResponseDto>.Failure(UserErrors.InvalidRefreshToken);
         }
 
         if (user.RefreshTokenExpiryTime <= DateTime.UtcNow)
         {
-            return OperationResult<AuthResponseDto>.Failure("Refresh token has expired", ErrorType.Unauthorized);
+            return OperationResult<AuthResponseDto>.Failure(UserErrors.RefreshTokenExpired);
         }
 
         // Replaces the used refresh token with a new one

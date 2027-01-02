@@ -44,7 +44,7 @@ public class IngredientController : ApiControllerBase
 
         if (!result.IsSuccess)
         {
-            return ToProblem(result.ErrorType, result.ErrorMessage);
+            return ToProblem(result.Error!);
         }
 
         return Ok(result.Data);
@@ -63,7 +63,7 @@ public class IngredientController : ApiControllerBase
 
         if (!result.IsSuccess)
         {
-            return ToProblem(result.ErrorType, result.ErrorMessage);
+            return ToProblem(result.Error!);
         }
 
         return Ok(result.Data);
@@ -81,7 +81,7 @@ public class IngredientController : ApiControllerBase
 
         if (!result.IsSuccess)
         {
-            return ToProblem(result.ErrorType, result.ErrorMessage);
+            return ToProblem(result.Error!);
         }
 
         return CreatedAtAction(
@@ -105,7 +105,7 @@ public class IngredientController : ApiControllerBase
 
         if (!result.IsSuccess)
         {
-            return ToProblem(result.ErrorType, result.ErrorMessage);
+            return ToProblem(result.Error!);
         }
 
         return Ok(result.Data);
@@ -123,7 +123,7 @@ public class IngredientController : ApiControllerBase
 
         if (!result.IsSuccess)
         {
-            return ToProblem(result.ErrorType, result.ErrorMessage);
+            return ToProblem(result.Error!);
         }
 
         return NoContent();

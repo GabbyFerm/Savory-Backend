@@ -1,4 +1,5 @@
-﻿using Application.Common.Models;
+﻿using Application.Common.Errors;
+using Application.Common.Models;
 using Application.Interfaces;
 using Application.Recipes.Queries.GetRecipeById;
 using Domain.Entities;
@@ -83,6 +84,6 @@ public class GetRecipeByIdQueryHandlerTests
         // Assert
         result.Should().NotBeNull();
         result.IsSuccess.Should().BeFalse();
-        result.ErrorType.Should().Be(ErrorType.NotFound);
+        result.Error.Should().Be(RecipeErrors.NotFound);
     }
 }

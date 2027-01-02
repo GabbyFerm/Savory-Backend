@@ -1,4 +1,5 @@
-﻿using Application.Common.Mappings;
+﻿using Application.Common.Errors;
+using Application.Common.Mappings;
 using Application.Common.Models;
 using Application.DTOs;
 using Application.Interfaces;
@@ -25,14 +26,14 @@ public class GetProfileQueryHandler : IRequestHandler<GetProfileQuery, Operation
         var userId = _currentUserService.GetUserId();
         if (userId == null)
         {
-            return OperationResult<UserProfileDto>.Failure("User not authenticated", ErrorType.Unauthorized);
+            return OperationResult<UserProfileDto>.Failure(UserErrors.NotAuthenticated);
         }
 
         // Get user from database
         var user = await _userManager.FindByIdAsync(userId.Value.ToString());
         if (user == null)
         {
-            return OperationResult<UserProfileDto>.Failure("User not found", ErrorType.Unauthorized);
+            return OperationResult<UserProfileDto>.Failure(UserErrors.NotFound);
         }
 
         // Map to DTO

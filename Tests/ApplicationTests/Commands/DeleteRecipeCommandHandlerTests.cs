@@ -1,4 +1,5 @@
-﻿using Application.Interfaces;
+﻿using Application.Common.Errors;
+using Application.Interfaces;
 using Application.Recipes.Commands.DeleteRecipe;
 using Domain.Entities;
 using FluentAssertions;
@@ -94,7 +95,7 @@ public class DeleteRecipeCommandHandlerTests
         // Assert
         result.Should().NotBeNull();
         result.IsSuccess.Should().BeFalse();
-        result.ErrorMessage.Should().Contain("not found");
+        result.Error.Should().Be(RecipeErrors.NotFound);
 
         _mockRecipeRepository.Verify(x => x.DeleteAsync(It.IsAny<Guid>()), Times.Never);
     }

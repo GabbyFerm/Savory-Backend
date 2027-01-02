@@ -363,23 +363,36 @@ Consistent response handling instead of throwing exceptions for business rule vi
 ```csharp
 public class OperationResult<T>
 {
-    public bool IsSuccess { get; set; }
-    public T? Data { get; set; }
-    public string? ErrorMessage { get; set; }
-    public List<string> Errors { get; set; }
+    public bool IsSuccess { get; }
+    public T? Data { get; }
+    public AppError? Error { get; }
 }
 ```
 
+Every error is described once, in `Application/Common/Errors`, with a code, an English message and a type.
+The type decides the HTTP status code. The code is sent to the frontend, which shows the error in the user's language,
+so **never change a code that is in use**:
+```json
+{
+  "status": 409,
+  "detail": "'Salt' is used in 2 recipes. Remove it from there first.",
+  "code": "ingredient.usedInRecipes",
+  "values": { "name": "Salt", "count": 2 }
+}
+```
+
+Broken validation rules have a list per field: `errors` with messages, and `errorCodes` with the same errors as codes.
+
 **Instead of:**
 ```csharp
-if (todo == null)
-    throw new NotFoundException("Todo not found"); // Exception for flow control
+if (recipe == null)
+    throw new NotFoundException("Recipe not found"); // Exception for flow control
 ```
 
 **Use:**
 ```csharp
-if (todo == null)
-    return OperationResult<TodoItemDto>.Failure("Todo not found"); // Explicit result
+if (recipe == null)
+    return OperationResult<RecipeDto>.Failure(RecipeErrors.NotFound); // Explicit result
 ```
 
 **Benefits:**
