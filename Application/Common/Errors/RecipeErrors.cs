@@ -67,6 +67,9 @@ public static class RecipeErrors
     public static readonly AppError SearchTermTooLong =
         new("recipe.searchTermTooLong", "Search term must not exceed 200 characters");
 
+    public static readonly AppError TooManyIngredientNames =
+        new("recipe.tooManyIngredientNames", "Cannot search for more than 100 ingredient names");
+
     public static readonly AppError SortFieldInvalid = new(
         "recipe.sortFieldInvalid",
         "Invalid sort field. Valid options: title, categoryname, createddate, cooktime");

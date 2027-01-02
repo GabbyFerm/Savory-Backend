@@ -15,6 +15,7 @@ public interface IRecipeRepository : IGenericRepository<Domain.Entities.Recipe>
     /// <param name="ingredientName">Optional ingredient name filter</param>
     /// <param name="pageNumber">Page number (implementation defaults to 1)</param>
     /// <param name="pageSize">Page size (implementation defaults to 10)</param>
+    /// <param name="translatedIngredientNames">Ingredients that match the search in another language, by their exact names</param>
     /// <returns>Tuple containing recipes for the page and total count</returns>
     Task<(IEnumerable<Recipe> recipes, int totalCount)> GetUserRecipesAsync(
         Guid userId,
@@ -24,7 +25,8 @@ public interface IRecipeRepository : IGenericRepository<Domain.Entities.Recipe>
         string? sortOrder,
         string? ingredientName,
         int pageNumber,
-        int pageSize);
+        int pageSize,
+        IReadOnlyCollection<string>? translatedIngredientNames = null);
     Task<Domain.Entities.Recipe?> GetRecipeWithDetailsAsync(Guid recipeId);
 
     // Dashboard statistics methods

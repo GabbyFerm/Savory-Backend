@@ -30,6 +30,10 @@ public class GetRecipesQueryValidator : AbstractValidator<GetRecipesQuery>
             .MaximumLength(100).WithError(IngredientErrors.NameTooLong)
             .When(x => !string.IsNullOrWhiteSpace(x.IngredientName));
 
+        // TranslatedIngredientNames validation. A limit, so that nobody can make the search very slow
+        RuleFor(x => x.TranslatedIngredientNames)
+            .Must(names => names.Length <= 100).WithError(RecipeErrors.TooManyIngredientNames);
+
         // SortBy validation (optional)
         RuleFor(x => x.SortBy)
             .Must(BeValidSortField).WithError(RecipeErrors.SortFieldInvalid)

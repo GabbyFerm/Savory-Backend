@@ -1,6 +1,9 @@
 using Application.DTOs;
+using Domain.Entities;
 using FluentAssertions;
 using Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata;
 using System.Net;
 using System.Net.Http.Json;
 
@@ -46,6 +49,24 @@ public class IngredientOrderTests : IntegrationTestBase
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         (await GetIngredientIdsAsync(recipe.Id)).Should().Equal(newOrder);
+    }
+
+    // The database in the other tests is in memory and has no default values, so they can't find this bug:
+    // in SQL Server an ingredient that was moved to the first place kept its old position
+    [Fact]
+    public void Position_ShouldAlwaysBeSavedFromTheCode()
+    {
+        // Only the model is read, so the database is never contacted
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseSqlServer("Server=not-used;Database=not-used")
+            .Options;
+        using var context = new ApplicationDbContext(options);
+
+        var position = context.Model
+            .FindEntityType(typeof(RecipeIngredient))!
+            .FindProperty(nameof(RecipeIngredient.Position))!;
+
+        position.ValueGenerated.Should().Be(ValueGenerated.Never);
     }
 
     private async Task<IEnumerable<Guid>> GetIngredientIdsAsync(Guid recipeId)

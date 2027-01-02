@@ -11,6 +11,13 @@ public class GetRecipesQuery : IRequest<OperationResult<PagedResult<RecipeDto>>>
     public string? SortBy { get; set; }
     public string? SortOrder { get; set; }
     public string? IngredientName { get; set; }
+
+    /// <summary>
+    /// The shared ingredients have English names here. The frontend knows their names in other languages,
+    /// so it sends the English names of those that match what the user typed
+    /// </summary>
+    public string[] TranslatedIngredientNames { get; set; } = [];
+
     public int PageNumber { get; set; } = 1;
     public int PageSize { get; set; } = 10;
 }

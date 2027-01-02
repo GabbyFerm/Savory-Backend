@@ -25,7 +25,8 @@ public class RecipeRepository : GenericRepository<Recipe>, IRecipeRepository
         string? sortOrder,
         string? ingredientName,
         int pageNumber = 1,
-        int pageSize = 10)
+        int pageSize = 10,
+        IReadOnlyCollection<string>? translatedIngredientNames = null)
     {
         // Start with user's recipes and include related data
         IQueryable<Recipe> query = _dbSet
@@ -50,9 +51,14 @@ public class RecipeRepository : GenericRepository<Recipe>, IRecipeRepository
             // If they're the same value, use OR logic (unified search)
             if (lowerSearchTerm == lowerIngredientName)
             {
+                // A search for "lök" in Swedish should also find recipes with "Onion"
+                var translatedNames = translatedIngredientNames ?? [];
+
                 query = query.Where(r =>
                     r.Title.ToLower().Contains(lowerSearchTerm) ||
-                    r.RecipeIngredients.Any(ri => ri.Ingredient.Name.ToLower().Contains(lowerIngredientName))
+                    r.RecipeIngredients.Any(ri =>
+                        ri.Ingredient.Name.ToLower().Contains(lowerIngredientName) ||
+                        translatedNames.Contains(ri.Ingredient.Name))
                 );
             }
             else
